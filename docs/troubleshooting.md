@@ -78,6 +78,13 @@ The failure mail is sent by the unit `pve-smart-alert-failure.service`, which sy
 
 Ctrl+C ends a command with the line `pve-smart-alert: interrupted` on standard error and exit status 130 ([README](../README.md#what-is-notified)). The program that was running at that moment is not stopped with it: every program the tool starts runs in its own session, so the interrupt of the terminal does not reach it, and once the command has ended nothing stops it any more. A `pvesh` left that way ends when its call finishes; if a run was interrupted while a notification was on its way, the next run may send that notification again.
 
+## `apt update` fails for the repository
+
+- `NO_PUBKEY` or "not signed": the keyring is missing, outdated or not the one that signed the repository. Fetch it again and compare the fingerprint with the [README](../README.md#installation); the key expires on 2031-11-27. After that date, fetching it again returns the same key until a release carries a new one, and the README names the new fingerprint.
+- `404`: the source line is wrong. The repository is `https://florianpunz.github.io/pve-smart-alert/apt` and the line ends with `stable main` ([ADR 0043](adr/0043-apt-repository-on-github-pages.md)).
+- An older version is not found: the repository keeps the newest version only. Install the `.deb` of that release instead.
+- A new release is not offered yet: GitHub Pages caches a file for a few minutes; run `apt update` again later.
+
 ## Reporting a problem
 
 Attach the output of `pve-smart-alert doctor`, after you looked at it: the line `smartd` quotes the mail directive of `/etc/smartd.conf`, which can hold a mail address, and other lines name matchers and targets. For a problem with a drive or a controller, record the host with `pve-smart-alert dump-fixture --all` as [docs/hardware-support.md](hardware-support.md#how-to-record-a-host) describes; the archive has serial numbers, WWNs, EUI-64s, UUIDs, NGUIDs, SAS addresses and device names that are not nodes replaced by placeholders, it is readable by root only, and you look at it before you share it. The output of `pve-smart-alert scan` shows the real serial numbers and WWNs: remove them before you share it.

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A signed APT repository at `https://florianpunz.github.io/pve-smart-alert/apt`: `apt install pve-smart-alert` installs the tool, and new releases arrive with `apt upgrade`. The release workflow builds the repository from the published package and signs it with a dedicated key ([ADR 0043](docs/adr/0043-apt-repository-on-github-pages.md)). The repository keeps the newest version only; the one-command installation stays available.
+
 ### Fixed
 
 - The notice `tool.unsupported_controller` names the setting that switches it off as `checks."tool.unsupported_controller".enabled = false`, a line that is valid TOML and can be pasted into the configuration as it is; before, the notice put a table header and a key on one line, which the configuration rejected as a syntax error ([ADR 0040](docs/adr/0040-switch-off-line-as-a-dotted-key.md)).
