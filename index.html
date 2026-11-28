@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <!-- Published at the root of gh-pages by the release workflow (ADR 0043). -->
 <html lang="en">
 <head>
@@ -20,10 +21,10 @@
 <h2>Install</h2>
 <p>As root, add the key and the source:</p>
 <pre><code>install -d -m 755 /usr/share/keyrings
-wget -qO- https://florianpunz.github.io/pve-smart-alert/apt/pve-smart-alert.gpg \
-  | tee /usr/share/keyrings/pve-smart-alert-archive-keyring.gpg &gt;/dev/null
+wget -O /usr/share/keyrings/pve-smart-alert-archive-keyring.gpg \
+  https://florianpunz.github.io/pve-smart-alert/apt/pve-smart-alert.gpg
 echo 'deb [signed-by=/usr/share/keyrings/pve-smart-alert-archive-keyring.gpg] https://florianpunz.github.io/pve-smart-alert/apt stable main' \
-  | tee /etc/apt/sources.list.d/pve-smart-alert.list</code></pre>
+  &gt; /etc/apt/sources.list.d/pve-smart-alert.list</code></pre>
 
 <p>Check the key before the first install:</p>
 <pre><code>gpg --show-keys --with-fingerprint /usr/share/keyrings/pve-smart-alert-archive-keyring.gpg</code></pre>
