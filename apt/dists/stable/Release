@@ -1,0 +1,20 @@
+Origin: PVE SMART Alert
+Label: PVE SMART Alert
+Suite: stable
+Codename: stable
+Date: Sat, 28 Nov 2026 22:21:03 UTC
+Architectures: amd64
+Components: main
+Description: PVE SMART Alert APT repository
+MD5Sum:
+ 3c36f047514669efac14192534affbee 1310 main/binary-amd64/Packages
+ 51868d1f18a07b2475d5f0dda14559ee 792 main/binary-amd64/Packages.gz
+ 125742d56e76dfefdcf2841f5eeea8e8 143 main/binary-amd64/Release
+SHA1:
+ c472d0a732cb9e690c4698734f0c2d1cf7c5d4c6 1310 main/binary-amd64/Packages
+ 186d6b68539ea036b62c1627d88a32c3001a5510 792 main/binary-amd64/Packages.gz
+ f87aa8776fe32340ef81beafd52a5f4557207692 143 main/binary-amd64/Release
+SHA256:
+ 0f35f408e12e91e55de033206d51dd9dd6fa8089c0e3849a43563ac39fe12030 1310 main/binary-amd64/Packages
+ 88b825158f3e8c1e461559f13dcff97b6dc829ec67f76e0c945792fb9479121b 792 main/binary-amd64/Packages.gz
+ 4b840a4f15505f48bd3ebd44a2e943b508012b7c17fcebffc373d3a7f2f0e4ff 143 main/binary-amd64/Release

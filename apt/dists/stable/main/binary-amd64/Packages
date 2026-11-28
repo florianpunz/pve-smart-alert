@@ -1,0 +1,31 @@
+Package: pve-smart-alert
+Version: 0.5.1
+Architecture: all
+Maintainer: Florian Punz <39314759+florianpunz@users.noreply.github.com>
+Installed-Size: 593
+Depends: python3 (>= 3.11), perl, smartmontools (>= 7.0), libpve-notify-perl
+Homepage: https://github.com/florianpunz/pve-smart-alert
+Priority: optional
+Section: admin
+Filename: pool/main/p/pve-smart-alert/pve-smart-alert_0.5.1_all.deb
+Size: 140656
+SHA256: 84c72ed715755d6e70a09c66bb6ae4e829e25a0b082cdb590693833bb26a244a
+SHA1: 050248a6a63a1fc099b69071b4156731da3cb3a0
+MD5sum: dd7709ccb101f0b04553d8c64cb708fa
+Description: SMART drive alerts for Proxmox VE
+ PVE SMART Alert reads the SMART data of all drives of a Proxmox VE host at
+ regular intervals, evaluates it against thresholds that predict failure, and
+ reports a problem through the Proxmox VE notification system with a real
+ severity.
+ .
+ A notification goes through the notification system, which is where the
+ targets and matchers configured for the host decide where it ends up. When
+ that route is broken, the message is sent as mail to root instead, so that a
+ broken route cannot silence the tool.
+ .
+ The tool changes nothing on the host except its own files, and it only reads
+ from the drives.
+ .
+ This is an independent project. It is not affiliated with Proxmox Server
+ Solutions GmbH.
+

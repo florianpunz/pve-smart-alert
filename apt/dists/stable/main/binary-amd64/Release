@@ -1,0 +1,6 @@
+Archive: stable
+Component: main
+Origin: PVE SMART Alert
+Label: PVE SMART Alert
+Architecture: amd64
+Description: PVE SMART Alert APT repository

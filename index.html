@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PVE SMART Alert APT repository</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 46rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.55; }
+  h1 { line-height: 1.2; }
+  pre { background: rgba(127, 127, 127, 0.15); padding: 1rem; overflow-x: auto; border-radius: 4px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<h1>PVE SMART Alert APT repository</h1>
+<p>Signed packages of <a href="https://github.com/florianpunz/pve-smart-alert">PVE SMART Alert</a> for Proxmox VE.</p>
+
+<h2>Install</h2>
+<pre><code>sudo install -d -m 755 /usr/share/keyrings
+wget -qO- https://florianpunz.github.io/pve-smart-alert/apt/pve-smart-alert.gpg \
+  | sudo tee /usr/share/keyrings/pve-smart-alert-archive-keyring.gpg &gt;/dev/null
+echo 'deb [signed-by=/usr/share/keyrings/pve-smart-alert-archive-keyring.gpg] https://florianpunz.github.io/pve-smart-alert/apt stable main' \
+  | sudo tee /etc/apt/sources.list.d/pve-smart-alert.list
+sudo apt update
+sudo apt install pve-smart-alert</code></pre>
+
+<p>Check the signing key before the first install:</p>
+<pre><code>gpg --show-keys --with-fingerprint /usr/share/keyrings/pve-smart-alert-archive-keyring.gpg</code></pre>
+<p>The fingerprint is <code>9F5D D025 6853 BA25 6C3C E2D5 5CB7 C9DD 3634 7C07</code>.</p>
+
+<h2>Upgrade</h2>
+<p>New releases arrive with <code>apt upgrade</code>. The repository keeps the newest version only.</p>
+
+<h2>Documentation</h2>
+<p><a href="https://github.com/florianpunz/pve-smart-alert#readme">README</a> ·
+<a href="https://github.com/florianpunz/pve-smart-alert/blob/main/docs/troubleshooting.md">Troubleshooting</a> ·
+<a href="https://github.com/florianpunz/pve-smart-alert/releases">Releases</a></p>
+</body>
+</html>
