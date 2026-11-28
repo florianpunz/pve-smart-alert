@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Published at the root of gh-pages by the release workflow (ADR 0043). -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -17,17 +18,20 @@
 <p>Signed packages of <a href="https://github.com/florianpunz/pve-smart-alert">PVE SMART Alert</a> for Proxmox VE.</p>
 
 <h2>Install</h2>
-<pre><code>sudo install -d -m 755 /usr/share/keyrings
+<p>As root, add the key and the source:</p>
+<pre><code>install -d -m 755 /usr/share/keyrings
 wget -qO- https://florianpunz.github.io/pve-smart-alert/apt/pve-smart-alert.gpg \
-  | sudo tee /usr/share/keyrings/pve-smart-alert-archive-keyring.gpg &gt;/dev/null
+  | tee /usr/share/keyrings/pve-smart-alert-archive-keyring.gpg &gt;/dev/null
 echo 'deb [signed-by=/usr/share/keyrings/pve-smart-alert-archive-keyring.gpg] https://florianpunz.github.io/pve-smart-alert/apt stable main' \
-  | sudo tee /etc/apt/sources.list.d/pve-smart-alert.list
-sudo apt update
-sudo apt install pve-smart-alert</code></pre>
+  | tee /etc/apt/sources.list.d/pve-smart-alert.list</code></pre>
 
-<p>Check the signing key before the first install:</p>
+<p>Check the key before the first install:</p>
 <pre><code>gpg --show-keys --with-fingerprint /usr/share/keyrings/pve-smart-alert-archive-keyring.gpg</code></pre>
-<p>The fingerprint is <code>9F5D D025 6853 BA25 6C3C E2D5 5CB7 C9DD 3634 7C07</code>.</p>
+<p>The fingerprint is <code>9F5D D025 6853 BA25 6C3C E2D5 5CB7 C9DD 3634 7C07</code>, and the key expires on 2031-11-27.</p>
+
+<p>Then install:</p>
+<pre><code>apt update
+apt install pve-smart-alert</code></pre>
 
 <h2>Upgrade</h2>
 <p>New releases arrive with <code>apt upgrade</code>. The repository keeps the newest version only.</p>
