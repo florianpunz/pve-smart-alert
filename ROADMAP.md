@@ -345,6 +345,7 @@ State: started on 2026-10-17. The hostile-string tests, the traceability table a
 - By the maintainer's decision of 2026-11-04, the review of the default thresholds and policy defaults, and with it Q-T2 to Q-T5, comes last, after the other open items of M7.
 - Done, merged in pull request #23: [docs/troubleshooting.md](docs/troubleshooting.md) and the source of the manual page, `man/pve-smart-alert.8`, which the package installs since the fix of `0.5.0~dev5`; with them the package installs the reference configuration uncompressed, at the path the tool names.
 - Done, merged in pull request #45: the notice `tool.unsupported_controller` names the setting that switches it off as `checks."tool.unsupported_controller".enabled = false`, a line that is valid TOML and can be pasted into the configuration as it is ([ADR 0040](docs/adr/0040-switch-off-line-as-a-dotted-key.md)).
+- Done on 2026-11-28: the signed APT repository on GitHub Pages, seeded by hand with 0.5.1 and, from the next release on, published by the `apt` job of the release workflow; checked from `pve2` with `apt update` and an installation from the repository ([ADR 0043](docs/adr/0043-apt-repository-on-github-pages.md)). It was planned for after 1.0 and is now part of M7.
 - Decided by the maintainer on 2026-11-04: installation and the configuration reference stay in the README and in `config/config.reference.toml`, and get no documents of their own.
 - Still open from the comment revision ([ADR 0042](docs/adr/0042-short-code-comments.md)): attribute 188 also arrives as a raw16 value such as `0 0 0`, and the tool uses the packed number as the timeout count. The parts of a raw16 value have to be decoded (Q-T1).
 - Still open from the comment revision: the second wait in `process.py` after a timeout has no bound, so a process stuck in disk I/O (D state) can hold the run. It needs a bounded wait or a documented limit.
@@ -360,7 +361,6 @@ In the order that currently seems most useful. Each item gets its own plan when 
 
 | Item | What it adds |
 | --- | --- |
-| APT repository | Upgrades through normal system updates, signed packages |
 | `pve-smart-alert ack` | Acknowledge a known condition from the command line until it gets worse, instead of editing the configuration |
 | HTML notification template | Better-looking mail |
 | Cluster-wide configuration | One file for all nodes, read from pmxcfs when available, overridden by the node file |

@@ -17,11 +17,11 @@ An accepted record is not rewritten. A changed decision gets a new record that s
 | [0010](0010-health-evaluation-and-default-thresholds.md) | Health evaluation model and default thresholds | Accepted | Check catalog, severities, default numbers |
 | [0011](0011-configuration.md) | Configuration in a single TOML file | Accepted | Configuration format and failure behavior |
 | [0012](0012-read-only-and-coexistence-with-smartd.md) | Read-only operation and coexistence with smartd | Accepted | Host and drive footprint, relation to smartd |
-| [0013](0013-packaging-and-installation.md) | Debian package with a one-command installation | Accepted | Packaging, installation, file layout |
+| [0013](0013-packaging-and-installation.md) | Debian package with a one-command installation | Superseded by [0043](0043-apt-repository-on-github-pages.md) for the timing of the APT repository only; every other part governs as before | Packaging, installation, file layout |
 | [0014](0014-repository-structure.md) | Repository structure | Accepted | Directory layout and conventions |
 | [0015](0015-license.md) | License AGPL-3.0-or-later | Accepted | License |
 | [0016](0016-test-strategy.md) | Test strategy: recorded fixtures and a fake smartctl | Accepted | How the tool is tested without the hardware |
-| [0017](0017-scope-of-version-1.md) | Scope of version 1 | Accepted | What is in version 1 and what is not |
+| [0017](0017-scope-of-version-1.md) | Scope of version 1 | Superseded by [0043](0043-apt-repository-on-github-pages.md) for the placement of the APT repository only; every other part governs as before | What is in version 1 and what is not |
 | [0018](0018-project-name.md) | Project name `pve-smart-alert` | Accepted | Name of repository, package, command and notification type |
 | [0019](0019-repository-hosting.md) | Repository on GitHub under the maintainer's account | Accepted | Where the project is hosted and released |
 | [0020](0020-routing-check.md) | Check the routing of the notifications through the public API | Accepted | How the tool detects that no matcher matches |
@@ -46,6 +46,7 @@ An accepted record is not rewritten. A changed decision gets a new record that s
 | [0040](0040-switch-off-line-as-a-dotted-key.md) | The switch-off line of the unsupported-controller notice is valid TOML | Accepted | The dotted key the notice names, so that its line can be pasted into the configuration |
 | [0041](0041-normal-versions-for-test-builds.md) | Normal versions for test builds | Accepted | The version a build for a test host carries, and that the accepted build is the release |
 | [0042](0042-short-code-comments.md) | Short code comments | Accepted | The shape of a comment and a docstring, where longer reasoning lives, and how it is referenced |
+| [0043](0043-apt-repository-on-github-pages.md) | An APT repository on GitHub Pages | Accepted | Where the APT repository is hosted, how it is built and signed, and that it keeps the newest version only |
 
 ## Confirmed by the maintainer
 
@@ -72,6 +73,8 @@ Where an accepted record has become outdated in a way that matters, without a ch
 | [0014](0014-repository-structure.md) | The layout tree is a snapshot of 2026-10-04; the repository itself shows the current layout. Commit messages now start with a type prefix such as `feat:` or `docs:`, as [CONTRIBUTING.md](../../CONTRIBUTING.md) describes |
 | [0012](0012-read-only-and-coexistence-with-smartd.md) | Extended by [0035](0035-purge-removes-the-package-directory.md): a purge removes the directory of the tool with everything in it, including a file that no package owns |
 | [0013](0013-packaging-and-installation.md) | Superseded by [0035](0035-purge-removes-the-package-directory.md) for the paths that a purge removes only; every other part of the record governs as before |
+| [0019](0019-repository-hosting.md) | The hosting of the APT repository, left open there, is decided in [0043](0043-apt-repository-on-github-pages.md) |
+| [0027](0027-pre-release-versions-for-test-builds.md), [0041](0041-normal-versions-for-test-builds.md) | Both name "an APT repository is set up after version 1.0" as a revisit condition; the repository is set up before version 1.0 ([0043](0043-apt-repository-on-github-pages.md)) |
 | [0020](0020-routing-check.md) | The example "without quorum" for `skip` does not hold: on `pve5` on 2026-10-31, with `corosync` stopped, the node had lost quorum but pmxcfs stayed readable, so `doctor` reported `routing` and `fallback` as `ok` ([ROADMAP.md](../../ROADMAP.md) M5, step 8; [Research 01](../research/01-notification-integration.md), addition of 2026-10-31). `skip` applies when the matchers cannot be read, as when pmxcfs is not running (`pve1`, 2026-10-18) |
 | [0036](0036-selecting-a-drive-by-the-value-the-tool-prints.md) | "A value longer than the limit is selected with a model wildcard" covers a model only: a serial number is compared exactly ([0024](0024-drive-selectors.md)), so a serial longer than the printed limit cannot be selected at all. For a value with a lone surrogate, which TOML cannot write, the tool prints a line that names the pattern instead of a `Selector:` line |
 | [0037](0037-unambiguous-state-keys.md) | "A record that carries neither keeps its old key, so a damaged record is not lost by the migration" does not hold end to end: a record without a usable last access is rejected by the validation after the migration, so the whole file is set aside ([0007](0007-state-storage.md)). The migrated keys themselves are unaffected |

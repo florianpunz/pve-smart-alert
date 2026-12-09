@@ -117,7 +117,7 @@ Scope and reasons are in [PROJECT.md](PROJECT.md) and [ADR 0017](docs/adr/0017-s
 | FR-702 | After installation a run shall start automatically without a reboot, and further runs shall follow every 30 minutes. | A |
 | FR-703 | After a reboot, runs shall resume without manual action. | A |
 | FR-704 | An upgrade of the package shall keep configuration and state. | A |
-| FR-705 | Removing the package shall stop the timer and remove all installed files. Purging shall also remove configuration and state. Nothing else on the host shall differ from the state before installation. | T, A |
+| FR-705 | Removing the package shall stop the timer and remove all installed files. Purging shall also remove configuration and state. Nothing else on the host shall differ from the state before installation, except the source line, the keyring and an unattended-upgrades rule that the administrator adds for the APT repository; the README gives their removal ([ADR 0043](docs/adr/0043-apt-repository-on-github-pages.md)). | T, A |
 
 ## Non-functional requirements
 

@@ -50,10 +50,51 @@ memory between runs, and delivery to the targets you already configured.
 - **Not a dashboard.** No web interface, no metrics export, no history.
 - **Not invasive.** It only reads drives and changes nothing on the host except its own
   files; smartctl may create device nodes for some RAID controllers. It leaves smartd alone.
+  Setting up the repository in [Installation](#installation) adds an apt source line, a
+  keyring and, for automatic upgrades, an apt rule.
 
 ## Installation
 
-As root, on every node:
+As root, on every node. The package comes from the project's signed APT
+repository, so updates arrive with `apt upgrade`. Add its key and source:
+
+```sh
+install -d -m 755 /usr/share/keyrings
+wget -O /usr/share/keyrings/pve-smart-alert-archive-keyring.gpg \
+  https://florianpunz.github.io/pve-smart-alert/apt/pve-smart-alert.gpg
+echo 'deb [signed-by=/usr/share/keyrings/pve-smart-alert-archive-keyring.gpg] https://florianpunz.github.io/pve-smart-alert/apt stable main' \
+  > /etc/apt/sources.list.d/pve-smart-alert.list
+```
+
+Check the key before the first install. The fingerprint must be
+`9F5D D025 6853 BA25 6C3C E2D5 5CB7 C9DD 3634 7C07`; the key signs the
+repository only, is RSA-4096 and expires on 2031-11-27
+([ADR 0043](docs/adr/0043-apt-repository-on-github-pages.md)):
+
+```sh
+gpg --show-keys --with-fingerprint /usr/share/keyrings/pve-smart-alert-archive-keyring.gpg
+```
+
+Then install:
+
+```sh
+apt update
+apt install pve-smart-alert
+```
+
+The repository holds the newest version only; an older one comes from its
+[release](https://github.com/florianpunz/pve-smart-alert/releases).
+
+For automatic upgrades, install `unattended-upgrades` (Proxmox VE does not
+install it) and allow the repository's origin next to the distribution's:
+
+```sh
+apt install unattended-upgrades
+echo 'Unattended-Upgrade::Allowed-Origins { "PVE SMART Alert:stable"; };' \
+  > /etc/apt/apt.conf.d/51pve-smart-alert-unattended-upgrades
+```
+
+Without the repository, the one-command installation downloads the newest release:
 
 ```sh
 wget -qO- https://github.com/florianpunz/pve-smart-alert/releases/latest/download/install.sh | sh
@@ -71,7 +112,8 @@ After the installation:
 
 - The first check runs at once and sends one summary; then a timer runs it every 30 minutes.
 - On Proxmox VE 9 no other package is pulled in. `apt purge pve-smart-alert` removes
-  everything, configuration and state included.
+  everything, configuration and state included. To remove the repository as well:
+  `rm -f /etc/apt/sources.list.d/pve-smart-alert.list /usr/share/keyrings/pve-smart-alert-archive-keyring.gpg /etc/apt/apt.conf.d/51pve-smart-alert-unattended-upgrades && apt update`.
 - If a run fails, root gets a short mail, at most once a day and once more after a reboot.
 - To build the package yourself: `make deb` (needs build-essential, dpkg-dev, debhelper).
 
