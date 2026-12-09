@@ -12,7 +12,7 @@ Scope: [ADR 0017](docs/adr/0017-scope-of-version-1.md). Requirements: [REQUIREME
 | M2: Discovery and collection for SATA and NVMe | Done |
 | M3: Evaluation and configuration | Done |
 | M4: State and notification policy | Done |
-| M5: Packaging, timer and installation | Done, accepted on `pve1` and on the cluster node `pve5`; released as `v0.5.0` on 2026-11-01; `pve6` and `pve7` are not monitored by the maintainer's decision |
+| M5: Packaging, timer and installation | Done, accepted on `pve1` and on the cluster node `pve5`; released as `v0.5.0` on 2026-11-01. By the maintainer's decision `pve6` and `pve7` stayed out of the acceptance, because the production cluster was not to use a tool that was still in development; all three nodes run it now (M7 result 3) |
 | M6: SAS and hardware RAID on recorded data | Done: all six slices merged; results 2 and 3 recorded on `pve-test` on 2026-11-01 |
 | M7: Hardening, documentation, release 1.0 | Started; the hostile-string tests, the traceability table, the user documentation, the security review with its fixes and the answer to Q-N11 are merged, and the fixes are released as `0.5.1`; the rest is open; see its section |
 
@@ -213,7 +213,7 @@ Result you can test:
 7. `apt purge pve-smart-alert` removes everything; `dpkg -S` finds no leftover file, and `/etc/pve-smart-alert`, `/var/lib/pve-smart-alert` and the template files are gone.
 8. A node that has lost quorum still runs its check and sends through the fallback if needed.
 
-From here on the tool runs permanently on the cluster node `pve5`; the maintainer decided on 2026-10-31 not to monitor `pve6` and `pve7`. Version tag: `v0.5.0`.
+From here on the tool runs permanently on the cluster node `pve5`. The maintainer decided on 2026-10-31 not to use it in production on `pve6` and `pve7` while it was still in development, because the production cluster had to keep working without it; all three nodes run it now (M7, result 3). Version tag: `v0.5.0`.
 
 Open questions this milestone answers: Q-N4, Q-N5 and Q-P1 to Q-P3.
 
