@@ -68,7 +68,7 @@ In:
 - Notifications with severity and metadata through the Proxmox VE notification system, with mail to `root` as automatic fallback.
 - One configuration file with global and per-drive overrides.
 - Commands for checking, status, device listing, self-diagnosis, test notifications and recording test data.
-- A Debian package, a systemd timer and a one-command installation.
+- A Debian package, a systemd timer, a one-command installation and a signed APT repository ([ADR 0043](docs/adr/0043-apt-repository-on-github-pages.md)).
 
 Out:
 
@@ -76,7 +76,6 @@ Out:
 - Starting or scheduling self-tests.
 - Any change to smartd.
 - A web interface, metrics export, history and trend prediction.
-- An APT repository (first milestone after 1.0).
 - Controllers that smartmontools cannot query (`mpi3mr`).
 - Proxmox VE 8, Proxmox Backup Server, plain Debian.
 
