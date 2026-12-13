@@ -119,8 +119,8 @@ def collect_drive(
 ) -> Collected:
     """Run smartctl for one drive and judge its answer.
 
-    `OSError` from the runner becomes `Status.UNREADABLE`; a `RecursionError`
-    from `json.loads` propagates and ends the run, against FR-205.
+    `OSError` from the runner becomes `Status.UNREADABLE`; so does an answer
+    that is not valid JSON (FR-205).
     """
     command = drive_command(name, device_type, settings=settings, protocol=protocol)
     started = clock()
@@ -227,9 +227,11 @@ def _unreadable(collected: Collected, reason: str) -> Collected:
 
 def _document(stdout: str) -> dict[str, object] | None:
     """Return the JSON object smartctl answered with, or `None`."""
+    # A deeply nested value recurses until RecursionError; it is no usable
+    # answer either (FR-205).
     try:
         document = json.loads(stdout)
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, RecursionError):
         return None
     return document if isinstance(document, dict) else None
 

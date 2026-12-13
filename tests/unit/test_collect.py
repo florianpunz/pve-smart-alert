@@ -185,6 +185,17 @@ def test_an_answer_that_is_not_json_is_unreadable(recording: Path) -> None:
     assert collected.reason == "smartctl answered without valid JSON"
 
 
+def test_an_answer_with_deeply_nested_brackets_is_unreadable() -> None:
+    # A value like this makes json.loads recurse until RecursionError, which
+    # has to end like invalid JSON instead of ending the run (FR-205).
+    stdout = "[" * 50_000 + "]" * 50_000
+
+    collected = judge(stdout, 0, command=["smartctl"], duration=0.1)
+
+    assert collected.status is Status.UNREADABLE
+    assert collected.reason == "smartctl answered without valid JSON"
+
+
 def test_a_missing_smartctl_is_unreadable(tmp_path: Path) -> None:
     collected = collect_drive("/dev/sda", "sat", settings=settings(path=tmp_path / "smartctl"))
 

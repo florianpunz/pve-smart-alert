@@ -3,8 +3,9 @@
 
 Programs are started with an argument list, never through a shell, and in
 their own process group, so that a timeout ends everything they started,
-except a process stuck in disk I/O (see `run_with_timeout`); every component
-that runs a program uses this module (ARCHITECTURE.md section 14).
+except a process stuck in disk I/O, whose wait is bounded (see
+`run_with_timeout`); every component that runs a program uses this module
+(ARCHITECTURE.md section 14).
 """
 
 from __future__ import annotations
@@ -16,7 +17,11 @@ import subprocess
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Protocol
+from typing import Final, Protocol
+
+# A process in disk I/O (D state) survives SIGKILL; the wait after the kill
+# is limited so that it cannot hold the run.
+KILL_GRACE_SECONDS: Final = 2.0
 
 
 @dataclass(frozen=True)
@@ -65,9 +70,9 @@ def run_with_timeout(
     """Run a program and return its output.
 
     A program that does not end within `timeout` is killed with its process
-    group; its output up to then is returned with `timed_out` set. A process
-    stuck in disk I/O (D state) survives the kill, and the wait then has no
-    bound. Raises `OSError` when it cannot be started.
+    group and returned with `timed_out` set. A process in disk I/O (D state)
+    survives the kill; the wait after it is limited, then the run continues.
+    Raises `OSError` when it cannot be started.
     """
     process = subprocess.Popen(
         [str(argument) for argument in command],
@@ -85,13 +90,26 @@ def run_with_timeout(
         stdout, stderr = process.communicate(input_text, timeout=timeout)
     except subprocess.TimeoutExpired:
         _kill_process_group(process)
-        # A process stuck in disk I/O (D state) survives SIGKILL; this wait has no timeout.
-        stdout, stderr = process.communicate()
+        try:
+            stdout, stderr = process.communicate(timeout=KILL_GRACE_SECONDS)
+        except subprocess.TimeoutExpired:
+            # The process is in disk I/O (D state) and survives SIGKILL; leave
+            # it behind instead of waiting for it without a bound.
+            _close_pipes(process)
+            return ProcessResult(returncode=None, stdout="", stderr="", timed_out=True)
         return ProcessResult(returncode=None, stdout=stdout, stderr=stderr, timed_out=True)
 
     return ProcessResult(
         returncode=process.returncode, stdout=stdout, stderr=stderr, timed_out=False
     )
+
+
+def _close_pipes(process: subprocess.Popen[str]) -> None:
+    """Close the pipes of a process that survived the kill (D state)."""
+    for stream in (process.stdin, process.stdout, process.stderr):
+        if stream is not None:
+            with contextlib.suppress(OSError):
+                stream.close()
 
 
 def _kill_process_group(process: subprocess.Popen[str]) -> None:
