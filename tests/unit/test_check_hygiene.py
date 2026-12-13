@@ -61,6 +61,15 @@ def test_a_missing_license_identifier_is_reported(tmp_path: Path) -> None:
     assert "missing the SPDX license identifier line" in result.stdout
 
 
+def test_an_html_source_file_needs_the_license_identifier(tmp_path: Path) -> None:
+    (tmp_path / "page.html").write_text("<!doctype html>\n", encoding="utf-8")
+
+    result = run_check(tmp_path)
+
+    assert result.returncode == 1
+    assert "missing the SPDX license identifier line" in result.stdout
+
+
 def test_an_unexpected_license_identifier_is_reported(tmp_path: Path) -> None:
     (tmp_path / "module.py").write_text("# SPDX-License-Identifier: MIT\n", encoding="utf-8")
 
