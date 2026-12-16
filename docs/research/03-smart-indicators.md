@@ -58,7 +58,7 @@ Limits of this evidence:
 
 - The rates are partly circular. Backblaze counts a drive as failed not only when it is dead or unreadable, but also when it is replaced in advance because these five SMART values suggest an impending failure (Backblaze, 2014). Drives with high values are therefore removed, and counted as failures, by policy. The table overstates the risk for exactly these attributes. **Verified.**
 - The data comes from hard disks. For SATA SSDs no comparable public table was found. Reallocated blocks on an SSD have a different meaning and scale. **Open question.**
-- Some raw values are packed. Seagate drives store several 16-bit counters in the raw value of attribute 188 and of attributes 1 and 7. The numeric raw value is then huge although the drive is healthy. Raw values of 1 and 7 must never be compared with a threshold; 188 needs decoding. **Assumed** from general knowledge of the smartmontools drive database; to be verified with fixtures.
+- Some raw values are packed. Seagate drives store several 16-bit counters in the raw value of attribute 188 and of attributes 1 and 7. The numeric raw value is then huge although the drive is healthy. Raw values of 1 and 7 must never be compared with a threshold; 188 needs decoding. **Verified** for 188 (addition of 2026-12-17): the Seagate SMART attribute specification defines the low 16-bit word as the total count and the other two as commands over 5 and over 7.5 seconds; smartctl with `-v 188,raw16` prints them as three numbers high to low, so the last number is the total.
 - UDMA CRC errors (199) are cumulative and almost always a cable or backplane problem. An old non-zero value says nothing about today. Only an increase is meaningful.
 
 ## SSD wear and spare
@@ -191,6 +191,14 @@ Read in the source of smartmontools 7.3, 7.4 and 7.5 and of util-linux, for the 
 - **lsblk escapes the C0 controls in its JSON** as `\b`, `\t`, `\n`, `\f`, `\r` and `\u00XX` (util-linux 2.41, `lib/jsonwrt.c`), which a JSON parser decodes back into the characters, and passes every other byte raw. A label, vendor or model that lsblk reads can therefore bring an escape character or a newline into the tool; the label of a file system on a disk passed to a guest is written by the guest. **Verified** in the source.
 
 Sources of this addition, read on 2026-10-17: `smartmontools/json.cpp` and `smartmontools/atacmds.cpp` of the tags `RELEASE_7_3`, `RELEASE_7_4` and `RELEASE_7_5` of smartmontools, and `lib/jsonwrt.c` of the tag `v2.41` of util-linux.
+
+## Addition of 2026-12-17: the layout of attribute 188
+
+Read in the source of smartmontools 7.5 and master and in public quotations of the Seagate SMART attribute specification, to answer Q-T1.
+
+- Seagate defines the raw value of attribute 188 as three 16-bit words: bytes 1–0 (the low word) are the total number of command timeouts, bytes 3–2 count commands over 5 seconds including those over 7.5 seconds, and bytes 5–4 count commands over 7.5 seconds. **Reported** in the specification, quoted at <https://superuser.com/questions/1747844>; the same layout is used by the decoder at <https://www.disktuna.com/big-scary-raw-s-m-a-r-t-values-arent-always-bad-news/>.
+- smartctl's `long` format `raw16` prints the three words as `word[2] word[1] word[0]` (`RAWFMT_RAW16` in `atacmds.cpp` of the `RELEASE_7_5` tag and master). The last printed number is therefore the low word and the total count. smartmontools issue 184 discusses the packed value, the display with `-v 188,raw16` and the drivedb entries that use `raw16` for attribute 188. **Verified** in the source.
+- The fixture `megaraid/telegraf-megaraid` has the raw16 string `0 0 0` with the raw value 0, and the derived fixture `failing-hdd` has `600 (0/600/0)` with the value 600; neither has a non-zero raw16 value. The decision is [ADR 0045](../adr/0045-decoding-attribute-188-raw16.md).
 
 ## Sources
 

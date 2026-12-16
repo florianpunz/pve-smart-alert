@@ -33,9 +33,11 @@ from pve_smart_alert.parsers.common import (
 from pve_smart_alert.parsers.wear import WEAR_METRIC, WEB_INTERFACE_METRIC, ata_wear
 
 # The raw value of attribute 188 packs several counters on some drives. Where
-# smartctl writes "N (a/b/c)", the first number is the total; a raw16 form
-# such as "0 0 0" is used as the packed raw number (Q-T1, docs/check-catalog.md).
+# smartctl writes "N (a/b/c)", the first number is the total. A raw16 string
+# prints the three 16-bit words high to low, and the last word is the total
+# (ADR 0045, docs/check-catalog.md).
 _TIMEOUT_STRING: Final = re.compile(r"([0-9]+) \([0-9]+/[0-9]+/[0-9]+\)")
+_TIMEOUT_RAW16: Final = re.compile(r"[0-9]+ [0-9]+ ([0-9]+)")
 
 _TIMEOUT_ATTRIBUTE: Final = 188
 
@@ -138,17 +140,19 @@ def _error_log_count(document: Mapping[str, object]) -> int | None:
 
 
 def _command_timeouts(document: Mapping[str, object]) -> int | None:
-    """Return the command timeouts of attribute 188 (Q-T1).
+    """Return the command timeouts of attribute 188 (ADR 0045).
 
-    The first number of `N (a/b/c)` is the total; a raw16 form such as
-    `a b c` is used as the packed raw value itself.
+    The first number of `N (a/b/c)` is the total; in a raw16 string `a b c`
+    the last number is the low word, the total count.
     """
     for attribute in entries(document, "ata_smart_attributes", "table"):
         if integer(attribute, "id") != _TIMEOUT_ATTRIBUTE:
             continue
         raw = section(attribute, "raw")
-        decoded = _TIMEOUT_STRING.fullmatch(text(raw, "string") or "")
-        if decoded is not None:
-            return int(decoded.group(1))
+        written = text(raw, "string") or ""
+        for pattern in (_TIMEOUT_STRING, _TIMEOUT_RAW16):
+            decoded = pattern.fullmatch(written)
+            if decoded is not None:
+                return int(decoded.group(1))
         return integer(raw, "value")
     return None
