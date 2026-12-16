@@ -1,6 +1,6 @@
 # ADR 0015: License AGPL-3.0-or-later
 
-- Status: Accepted
+- Status: Superseded by [ADR 0044](0044-license-mit.md)
 - Date: 2026-10-03
 
 ## Context
