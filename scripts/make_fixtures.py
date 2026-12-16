@@ -30,7 +30,7 @@ CONTROLLER: Final = "none, directly attached"
 ANONYMIZED_WITH: Final = "scripts/make_fixtures.py (ADR 0023)"
 IMPORTED_WITH: Final = "scripts/make_fixtures.py import (ADR 0023, ADR 0026)"
 # The licenses under which imported test data is kept as separate files with
-# its own license (ADR 0026, ADR 0044). Anything else is refused.
+# their own license (ADR 0026, ADR 0044). Anything else is refused.
 COMPATIBLE_LICENSES: Final = frozenset(
     {
         "AGPL-3.0-or-later",
@@ -119,7 +119,7 @@ def import_main(argv: Sequence[str]) -> int:
     arguments = parser.parse_args(argv)
 
     if arguments.license not in COMPATIBLE_LICENSES:
-        print(f"not written: {arguments.license} is not a compatible license", file=sys.stderr)
+        print(f"not written: {arguments.license} is not an accepted license", file=sys.stderr)
         return 1
     if not arguments.license_file.is_file():
         print(f"not written: no license text at {arguments.license_file}", file=sys.stderr)

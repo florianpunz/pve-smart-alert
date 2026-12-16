@@ -96,3 +96,4 @@ The names of targets that the maintainer chose are replaced by `smtp-relay` and 
 ## License texts: `licenses/`
 
 The license texts of the projects whose test data is taken above, copied unchanged from their repositories at the commits named in each `recording.json` ([ADR 0026](../../docs/adr/0026-recordings-of-scsi-drives-and-of-other-projects.md)).
+`builtin-default` is derived from the source code of `proxmox-notify`; its AGPL-3.0 text is kept as `licenses/proxmox-notify-AGPL-3.0.txt`, the text of the license that carried the project before [ADR 0044](../../docs/adr/0044-license-mit.md).

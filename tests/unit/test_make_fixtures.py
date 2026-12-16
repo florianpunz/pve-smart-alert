@@ -351,7 +351,7 @@ def test_what_the_source_changed_is_recorded(tmp_path: Path) -> None:
     assert recording["source"]["changes"] == "The source shortened the self-test log"
 
 
-def test_an_incompatible_license_is_refused(tmp_path: Path) -> None:
+def test_an_unaccepted_license_is_refused(tmp_path: Path) -> None:
     source = written(tmp_path, "HGST.json", sas())
 
     result = run_import(
@@ -359,7 +359,7 @@ def test_an_incompatible_license_is_refused(tmp_path: Path) -> None:
     )
 
     assert result.returncode == 1
-    assert "GPL-2.0-only is not a compatible license" in result.stderr
+    assert "GPL-2.0-only is not an accepted license" in result.stderr
     assert not (tmp_path / "out").exists()
 
 
