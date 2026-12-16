@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 #
 # Publishes a release when a tag v<version> is pushed (ADR 0013): the checks
 # and the package test of CI, then the package built from the tag, tested in
