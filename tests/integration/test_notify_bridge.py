@@ -178,12 +178,12 @@ def test_a_module_without_common_template_data_still_works(tmp_path: Path) -> No
 @requires_perl
 def test_text_outside_ascii_survives(tmp_path: Path) -> None:
     request = request_document(
-        data={"subject": "Laufwerk schlägt fehl", "body": "Zustand: schlecht"}
+        data={"subject": "Drive needs attention — failure", "body": "State: degraded"}
     )
 
     run = run_bridge(tmp_path, request=request)
 
-    assert run.calls[0]["data"]["subject"] == "Laufwerk schlägt fehl"
+    assert run.calls[0]["data"]["subject"] == "Drive needs attention — failure"
 
 
 @requires_perl
