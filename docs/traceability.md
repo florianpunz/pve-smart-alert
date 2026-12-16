@@ -14,6 +14,14 @@ How the columns were made:
 In a cell, tests are ordered by file path and then by their place in the file, sections before modules, each once. The first two columns follow from these rules and the files alone; the last two were made by hand and have to be read again when the table is made again.
 The column "Verification" repeats the method of REQUIREMENTS.md: T automated test, A acceptance step, I inspection.
 
+## Inspection record for NFR-19 (2026-12-17)
+
+NFR-19 asks that everything that lands in the repository is in English. By the maintainer's decision of 2026-12-16, this inspection-only requirement counts for result 2 when a dated inspection record is here.
+
+- **Checked:** every tracked file of the repository at the 2026-12-17 working state (`git ls-files`), excluding anonymized fixtures below `tests/fixtures/` and the binary `docs/img/banner.png`; code, comments, Markdown, configuration, Debian metadata, systemd units, workflows and commit subjects of `main`. Searched for German umlauts (`äöüßÄÖÜ`) and common German words, and read the last commit subjects of `main`.
+- **Found:** five lines of German test data in three test files: `tests/integration/test_notify_bridge.py` (lines 181 and 186), `tests/unit/test_model.py` (line 130) and `tests/unit/test_transports.py` (line 312). Nothing else: no non-English Markdown, comment, message or commit subject.
+- **Result:** the five lines were replaced by English text that keeps non-ASCII characters, so the tests still cover non-ASCII input; the fix is on the branch `chore/english-test-strings`. No finding remains.
+
 ## Requirements that no test covers
 
 A requirement is listed here when no test cites it, no section or module names it, and no test or CI check was found by topic. Where it has an acceptance step, ROADMAP.md says whether that step has passed.
