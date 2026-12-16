@@ -50,7 +50,7 @@ def test_a_successful_program_is_ok() -> None:
 
     assert result.ok is True
     assert result.returncode == 0
-    assert result.lines == ()
+    assert result.stderr_lines == ()
 
 
 def test_the_input_reaches_the_program() -> None:
@@ -65,7 +65,7 @@ def test_only_lines_with_text_are_log_lines() -> None:
 
     result = run_with_timeout([sys.executable, "-c", writer], timeout=TIMEOUT)
 
-    assert result.lines == ("one", "two")
+    assert result.stderr_lines == ("one", "two")
 
 
 def test_output_that_is_not_utf8_is_replaced() -> None:

@@ -76,7 +76,7 @@ class PveNotifyTransport:
             delivered=delivered,
             transport=self.name,
             duration_seconds=time.monotonic() - started,
-            log_lines=() if result is None else result.lines,
+            log_lines=() if result is None else result.stderr_lines,
             error=error,
         )
 
@@ -111,7 +111,7 @@ def reason_for_refusal(result: ProcessResult, *, timeout: float) -> str | None:
     if answer_error is not None:
         return f"the notify bridge reported an error: {answer_error}"
     if result.returncode != 0:
-        detail = result.lines[-1] if result.lines else ""
+        detail = result.stderr_lines[-1] if result.stderr_lines else ""
         suffix = f": {detail}" if detail else ""
         return f"the notify bridge ended with exit status {result.returncode}{suffix}"
     return None

@@ -88,3 +88,59 @@ def test_the_rule_documents_may_quote_the_forbidden_patterns(tmp_path: Path) -> 
     result = run_check(tmp_path)
 
     assert result.returncode == 0
+
+
+def test_an_unknown_question_identifier_is_reported(tmp_path: Path) -> None:
+    unknown = "Q-" + "T1"
+    (tmp_path / "OPEN-QUESTIONS.md").write_text("| Q-T2 | still open |\n", encoding="utf-8")
+    (tmp_path / "ROADMAP.md").write_text(f"See {unknown}.\n", encoding="utf-8")
+
+    result = run_check(tmp_path)
+
+    assert result.returncode == 1
+    assert f"ROADMAP.md:1: question identifier {unknown} is not in OPEN-QUESTIONS.md" in (
+        result.stdout
+    )
+
+
+def test_a_known_question_identifier_passes(tmp_path: Path) -> None:
+    (tmp_path / "OPEN-QUESTIONS.md").write_text("| Q-T2 | still open |\n", encoding="utf-8")
+    (tmp_path / "ROADMAP.md").write_text("See Q-T2.\n", encoding="utf-8")
+
+    result = run_check(tmp_path)
+
+    assert result.returncode == 0
+
+
+def test_an_accepted_adr_may_name_an_answered_question(tmp_path: Path) -> None:
+    (tmp_path / "OPEN-QUESTIONS.md").write_text("None.\n", encoding="utf-8")
+    adr = tmp_path / "docs" / "adr"
+    adr.mkdir(parents=True)
+    answered = "Q-" + "T1"
+    (adr / "0001-record.md").write_text(f"Answered {answered}.\n", encoding="utf-8")
+
+    result = run_check(tmp_path)
+
+    assert result.returncode == 0
+
+
+def test_a_broken_relative_link_is_reported(tmp_path: Path) -> None:
+    (tmp_path / "README.md").write_text("See [the guide](docs/guide.md).\n", encoding="utf-8")
+
+    result = run_check(tmp_path)
+
+    assert result.returncode == 1
+    assert "README.md:1: relative link does not resolve: docs/guide.md" in result.stdout
+
+
+def test_a_relative_link_with_an_anchor_passes(tmp_path: Path) -> None:
+    (tmp_path / "README.md").write_text("See [the section](#part).\n", encoding="utf-8")
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    (docs / "guide.md").write_text("Part.\n", encoding="utf-8")
+    with (tmp_path / "README.md").open("a", encoding="utf-8") as handle:
+        handle.write("See [the guide](docs/guide.md#part).\n")
+
+    result = run_check(tmp_path)
+
+    assert result.returncode == 0

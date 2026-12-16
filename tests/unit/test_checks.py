@@ -560,6 +560,21 @@ def test_the_margin_of_the_spare_check_can_be_set_to_zero() -> None:
     assert "nvme.spare" not in settings_for(config, snapshot)
 
 
+def test_the_default_spare_margin_comes_from_the_catalog() -> None:
+    thresholds = CATALOG["nvme.spare"].thresholds
+    assert thresholds is not None
+    margin = thresholds.warning
+    assert margin is not None
+    limit = 10
+    at = nvme({"nvme.available_spare": limit + margin, "nvme.available_spare_threshold": limit})
+    over = nvme(
+        {"nvme.available_spare": limit + margin + 1, "nvme.available_spare_threshold": limit}
+    )
+
+    assert checks_of(at)["nvme.spare"] is Severity.WARNING
+    assert "nvme.spare" not in checks_of(over)
+
+
 def test_the_defaults_are_the_catalog() -> None:
     settings = default_checks(DriveClass.HDD)
 

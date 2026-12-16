@@ -82,7 +82,7 @@ class MailTransport:
             delivered=delivered,
             transport=self.name,
             duration_seconds=time.monotonic() - started,
-            log_lines=() if result is None else result.lines,
+            log_lines=() if result is None else result.stderr_lines,
             error=error,
         )
 
@@ -106,7 +106,7 @@ def _reason_for_refusal(result: ProcessResult, *, timeout: float) -> str | None:
     if result.timed_out:
         return f"the mail command did not answer within {timeout:g} seconds"
     if result.returncode != 0:
-        detail = result.lines[-1] if result.lines else ""
+        detail = result.stderr_lines[-1] if result.stderr_lines else ""
         suffix = f": {detail}" if detail else ""
         return f"the mail command ended with exit status {result.returncode}{suffix}"
     return None
