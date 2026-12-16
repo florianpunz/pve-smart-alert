@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 #
 # Dependabot keeps the CI actions and the development tools current. The tool
 # has no run-time dependencies (ADR 0003), so pip covers only the build

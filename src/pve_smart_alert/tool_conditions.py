@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The conditions of the tool itself (docs/check-catalog.md, ADR 0009).
 
 They are reported like the conditions of a drive, on the pseudo-device

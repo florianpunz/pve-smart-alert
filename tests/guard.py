@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The test frame runs no program of the host (ADR 0016).
 
 Tests need neither root nor real drives, and a test must never read the

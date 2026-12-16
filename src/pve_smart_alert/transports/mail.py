@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The fallback transport: plain text as mail to the local root (ADR 0008).
 
 The message is handed to the mail command of the host. Proxmox VE forwards

@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A signed APT repository at `https://florianpunz.github.io/pve-smart-alert/apt`: `apt install pve-smart-alert` installs the tool, and new releases arrive with `apt upgrade`. The release workflow builds the repository from the published package and signs it with a dedicated key ([ADR 0043](docs/adr/0043-apt-repository-on-github-pages.md)). The repository keeps the newest version only; the one-command installation stays available.
 
+### Changed
+
+- PVE SMART Alert is licensed under the MIT license instead of AGPL-3.0-or-later, so that it can be used and reused with fewer conditions. Versions 0.5.1 and earlier stay available under AGPL-3.0-or-later. Test fixtures taken from other projects keep their own licenses ([ADR 0044](docs/adr/0044-license-mit.md), [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).
+
 ### Fixed
 
 - The notice `tool.unsupported_controller` names the setting that switches it off as `checks."tool.unsupported_controller".enabled = false`, a line that is valid TOML and can be pasted into the configuration as it is; before, the notice put a table header and a key on one line, which the configuration rejected as a syntax error ([ADR 0040](docs/adr/0040-switch-off-line-as-a-dotted-key.md)).

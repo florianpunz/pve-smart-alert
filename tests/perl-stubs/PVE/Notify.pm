@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 #
 # A stub of PVE::Notify for the contract test of the notify bridge (ADR 0016).
 # It neither knows Proxmox VE nor sends anything.

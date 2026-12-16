@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the scenario frame (ADR 0016).
 
 The steps of every scenario are recordings the fake smartctl replays, and

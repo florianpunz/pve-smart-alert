@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Command-line interface of PVE SMART Alert.
 
 A run of `check` is put together by `run.py`; this module builds the parser

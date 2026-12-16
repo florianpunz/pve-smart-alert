@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Every fixture is anonymized and has a recorded source (ADR 0016, ADR 0023).
 
 This is the guard that keeps real serial numbers and WWNs out of the

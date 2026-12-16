@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for running an external program with a timeout (ARCHITECTURE.md 14)."""
 
 from __future__ import annotations

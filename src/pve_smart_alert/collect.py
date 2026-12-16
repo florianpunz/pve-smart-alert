@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Running smartctl for one drive (ADR 0004).
 
 One call per drive, with a timeout that ends it; only options that read are

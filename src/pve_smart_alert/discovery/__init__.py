@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Discovery: which drives a host has, and what each of them is (ADR 0005).
 
 Sources: the device scan, the HPE probe (ADR 0032), then manual entries;

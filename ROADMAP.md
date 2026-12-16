@@ -65,7 +65,7 @@ Result you can test:
 - In a fresh clone, `make check` passes.
 - CI is green on the default branch.
 
-Inputs, all settled: the name `pve-smart-alert` ([ADR 0018](docs/adr/0018-project-name.md)), the repository location ([ADR 0019](docs/adr/0019-repository-hosting.md)), the copyright holder Florian Punz, and the license AGPL-3.0-or-later ([ADR 0015](docs/adr/0015-license.md)).
+Inputs, all settled: the name `pve-smart-alert` ([ADR 0018](docs/adr/0018-project-name.md)), the repository location ([ADR 0019](docs/adr/0019-repository-hosting.md)), the copyright holder Florian Punz, and the license AGPL-3.0-or-later ([ADR 0015](docs/adr/0015-license.md)), replaced by MIT on 2026-12-16 ([ADR 0044](docs/adr/0044-license-mit.md)).
 
 State: done on 2026-10-04; the repository is public since 2026-11-03. The reporting channel of [SECURITY.md](SECURITY.md), a private security advisory on GitHub, is enabled (checked on 2026-11-04).
 
@@ -348,6 +348,7 @@ State: started on 2026-10-17. The hostile-string tests, the traceability table a
 - Done, merged in pull request #23: [docs/troubleshooting.md](docs/troubleshooting.md) and the source of the manual page, `man/pve-smart-alert.8`, which the package installs since the fix of `0.5.0~dev5`; with them the package installs the reference configuration uncompressed, at the path the tool names.
 - Done, merged in pull request #45: the notice `tool.unsupported_controller` names the setting that switches it off as `checks."tool.unsupported_controller".enabled = false`, a line that is valid TOML and can be pasted into the configuration as it is ([ADR 0040](docs/adr/0040-switch-off-line-as-a-dotted-key.md)).
 - Done on 2026-11-28: the signed APT repository on GitHub Pages, seeded by hand with 0.5.1 and, from the next release on, published by the `apt` job of the release workflow; checked from `pve2` with `apt update` and an installation from the repository ([ADR 0043](docs/adr/0043-apt-repository-on-github-pages.md)). It was planned for after 1.0 and is now part of M7.
+- Decided by the maintainer on 2026-12-16: the project is licensed under MIT from the first release after 0.5.1, so that others can reuse it more easily; 0.5.1 and earlier stay under AGPL-3.0-or-later ([ADR 0044](docs/adr/0044-license-mit.md)).
 - Decided by the maintainer on 2026-11-04: installation and the configuration reference stay in the README and in `config/config.reference.toml`, and get no documents of their own.
 - Still open from the comment revision ([ADR 0042](docs/adr/0042-short-code-comments.md)): attribute 188 also arrives as a raw16 value such as `0 0 0`, and the tool uses the packed number as the timeout count. The parts of a raw16 value have to be decoded (Q-T1).
 - Done in pull request #57: the second wait in `process.py` after a timeout is limited to 2 seconds (`KILL_GRACE_SECONDS`); a process stuck in disk I/O (D state) survives the kill and is left behind, and the run continues.

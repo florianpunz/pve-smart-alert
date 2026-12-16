@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for discovery (ADR 0005).
 
 The fake smartctl runs as a real program and replays the anonymized

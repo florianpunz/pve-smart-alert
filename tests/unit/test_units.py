@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests of the systemd units and how the package installs them (ADR 0006).
 
 The units are read as text: what systemd makes of them is checked by

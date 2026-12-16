@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the renderer: subject and body against golden files (ADR 0016).
 
 A golden file holds the subject, the metadata fields that matchers and

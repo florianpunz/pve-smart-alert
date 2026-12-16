@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # The failure reporter of pve-smart-alert-failure.service (ADR 0006, ADR 0009):
 # it uses nothing of the tool, because a failed run may have failed there
 # (ARCHITECTURE.md section 13); at most one mail per day, once more after a reboot.

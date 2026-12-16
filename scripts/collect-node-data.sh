@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Collects the raw data of one node: smartctl, lsblk, LVM, the disk list and
 # the notification configuration. It only reads (ADR 0012), and the archive
 # holds real serial numbers, so it stays out of the repository (ADR 0016).

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for scripts/install.sh, the one-command installation (ADR 0013).
 
 wget, apt, dpkg-query, dpkg-deb and id are replaced by programs of the test in

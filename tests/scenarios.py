@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Scenarios for the fake smartctl: a host whose drives change step by step (ADR 0016).
 
 A scenario is a base recording of `fixtures/smartctl/` and a sequence of
@@ -393,7 +393,7 @@ def hpe_host() -> Edit:
                 " of the recording of the maintainer's TrueNAS host, with the device"
                 " fields of a cciss,N read. No HPE Smart Array host was ever recorded"
             ),
-            "license": "AGPL-3.0-or-later",
+            "license": "MIT",
             "node": "hpe1",
             "collected": "synthetic",
             "collected_with": "tests/scenarios.py",

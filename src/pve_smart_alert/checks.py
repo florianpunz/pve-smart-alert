@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The catalog of checks and the evaluation of one snapshot (ADR 0010).
 
 Each check has a stable identifier, its drive classes, the value it reads, its

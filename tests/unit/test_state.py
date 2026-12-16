@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the state store (ADR 0007, NFR-11, NFR-12).
 
 Atomic replacement, the handling of a corrupt file and of an unknown schema,

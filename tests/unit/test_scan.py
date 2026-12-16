@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for `pve-smart-alert scan` (FR-108).
 
 The report is checked against the anonymized recordings of the test

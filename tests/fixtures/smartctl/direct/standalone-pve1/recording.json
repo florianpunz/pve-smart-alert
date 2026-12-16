@@ -1,6 +1,6 @@
 {
   "origin": "Standalone test host of the maintainer (not part of the test cluster), node pve1, recorded on 2026-10-08 by the collection script. Intenso SSD and a USB device",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "node": "pve1",
   "collected": "20261008T181919Z",
   "collected_with": "scripts/collect-node-data.sh",

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """A host for the tests of discovery, scan and dump-fixture (ADR 0016).
 
 The fake smartctl runs as a real program and replays a recording; lsblk is

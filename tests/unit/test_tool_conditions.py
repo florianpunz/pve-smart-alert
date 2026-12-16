@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the detection of the conditions of the tool itself (FR-518).
 
 The programs the detection runs, smartctl and the notify bridge, are

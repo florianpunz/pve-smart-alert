@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The notification planner: which notifications are due (ADR 0009).
 
 `plan` takes the state, what this run observed, the configuration and the

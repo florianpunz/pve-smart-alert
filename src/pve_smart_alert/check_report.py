@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The report of `pve-smart-alert check --dry-run` (FR-601).
 
 One block per monitored drive that has findings, in the order of discovery,

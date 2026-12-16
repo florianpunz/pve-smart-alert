@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Devices that look like drives and are none: logical volumes and non-disks (ADR 0028).
 
 A logical volume is a block device that smartctl may read without an error, or

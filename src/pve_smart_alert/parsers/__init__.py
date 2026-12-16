@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Translating the JSON of smartctl into snapshots (ADR 0004).
 
 One parser per protocol. A missing key leaves its value out, which makes the

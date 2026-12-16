@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The report of `pve-smart-alert status` (FR-602).
 
 Everything comes from the stored state; nothing is read from a drive. With

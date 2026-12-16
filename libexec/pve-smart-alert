@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Launcher of the installed tool, installed as /usr/sbin/pve-smart-alert. It
 # imports the package from /usr/share and writes no byte code (ADR 0013); the
 # command line is passed through unchanged.

@@ -4,29 +4,20 @@ Source: https://github.com/florianpunz/pve-smart-alert
 
 Files: *
 Copyright: 2026 Florian Punz
-License: AGPL-3.0-or-later
- This program is free software: you can redistribute it and/or modify it under
- the terms of the GNU Affero General Public License as published by the Free
- Software Foundation, either version 3 of the License, or (at your option) any
- later version.
- .
- This program is distributed in the hope that it will be useful, but WITHOUT
- ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
- details.
- .
- You should have received a copy of the GNU Affero General Public License along
- with this program. If not, see <https://www.gnu.org/licenses/>.
- .
- The complete text is in /usr/share/common-licenses/AGPL-3.0 and in the file
- LICENSE of the source package.
+License: Expat
 
 Files: templates/pve-smart-alert-*.hbs
 Copyright: 2026 Florian Punz
-License: AGPL-3.0-or-later
+License: Expat
 Comment: The notification templates carry no license identifier of their own:
  they consist of nothing but the expression they print. Their origin and their
- license are recorded here instead (ADR 0015, NFR-20).
+ license are recorded here instead (ADR 0044, NFR-20).
+
+Files: tests/fixtures/pvesh/builtin-default/*
+Copyright: 2019-2023 Proxmox Server Solutions GmbH
+License: AGPL-3.0-or-later
+Comment: Derived from DEFAULT_CONFIG in proxmox-notify/src/context/pve.rs of
+ Proxmox VE (ADR 0044). Not installed.
 
 Files: tests/fixtures/smartctl/direct/libblockdev-*/sd*.json
  tests/fixtures/licenses/libblockdev-LGPL-2.1.txt
@@ -54,6 +45,22 @@ Files: tests/fixtures/smartctl/megaraid/telegraf-megaraid/scan.json
 Copyright: 2015-2025 InfluxData Inc.
 License: Expat
 Comment: Test data of Telegraf, anonymized (ADR 0026). Not installed.
+
+License: AGPL-3.0-or-later
+ This program is free software: you can redistribute it and/or modify it under
+ the terms of the GNU Affero General Public License as published by the Free
+ Software Foundation, either version 3 of the License, or (at your option) any
+ later version.
+ .
+ This program is distributed in the hope that it will be useful, but WITHOUT
+ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+ details.
+ .
+ You should have received a copy of the GNU Affero General Public License along
+ with this program. If not, see <https://www.gnu.org/licenses/>.
+ .
+ The complete text is at <https://www.gnu.org/licenses/agpl-3.0.txt>.
 
 License: LGPL-2.1+
  This library is free software; you can redistribute it and/or modify it

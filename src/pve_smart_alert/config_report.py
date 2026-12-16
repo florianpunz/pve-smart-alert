@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The report of `pve-smart-alert config show` (FR-407).
 
 Every key of the effective configuration with its value and origin: the file,

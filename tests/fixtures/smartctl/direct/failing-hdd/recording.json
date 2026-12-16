@@ -1,6 +1,6 @@
 {
   "origin": "Derived from the recording of the test cluster node pve7 (Research 06): the values of a failing hard disk were set by hand, the identity replaced",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "node": "derived",
   "collected": "20261012T190000Z",
   "collected_with": "by hand, from the recording of scripts/collect-node-data.sh",

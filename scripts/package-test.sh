@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # The package test of ADR 0016, layer 4: install in a clean debian:trixie
 # container with the Proxmox VE repository, check the files (ADR 0013), run
 # the tool, purge and check that nothing is left. Not for a real host.

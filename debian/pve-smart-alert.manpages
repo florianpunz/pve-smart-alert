@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # The manual page, installed by dh_installman and compressed by dh_compress
 # (ADR 0013).
 man/pve-smart-alert.8

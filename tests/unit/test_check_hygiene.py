@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the repository checks in ``scripts/check_hygiene.py``."""
 
 from __future__ import annotations
@@ -9,7 +9,7 @@ from pathlib import Path
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 CHECK = REPOSITORY_ROOT / "scripts" / "check_hygiene.py"
-SPDX_LINE = "# SPDX-License-Identifier: AGPL-3.0-or-later\n"
+SPDX_LINE = "# SPDX-License-Identifier: MIT\n"
 
 
 def run_check(root: Path) -> subprocess.CompletedProcess[str]:
@@ -71,12 +71,14 @@ def test_an_html_source_file_needs_the_license_identifier(tmp_path: Path) -> Non
 
 
 def test_an_unexpected_license_identifier_is_reported(tmp_path: Path) -> None:
-    (tmp_path / "module.py").write_text("# SPDX-License-Identifier: MIT\n", encoding="utf-8")
+    (tmp_path / "module.py").write_text(
+        "# SPDX-License-Identifier: AGPL-3.0-or-later\n", encoding="utf-8"
+    )
 
     result = run_check(tmp_path)
 
     assert result.returncode == 1
-    assert "found MIT" in result.stdout
+    assert "expected the license identifier MIT, found AGPL-3.0-or-later" in result.stdout
 
 
 def test_the_rule_documents_may_quote_the_forbidden_patterns(tmp_path: Path) -> None:

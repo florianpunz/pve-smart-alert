@@ -107,5 +107,5 @@ Out:
 - Name: `pve-smart-alert` for the repository, the package and the command. In running text: PVE SMART Alert ([ADR 0018](docs/adr/0018-project-name.md)). The working name during planning was PVE-SDA.
 - Home: <https://github.com/florianpunz/pve-smart-alert> ([ADR 0019](docs/adr/0019-repository-hosting.md)).
 - Maintainer and copyright holder: Florian Punz.
-- License: AGPL-3.0-or-later ([ADR 0015](docs/adr/0015-license.md)), confirmed by the maintainer.
+- License: MIT ([ADR 0044](docs/adr/0044-license-mit.md)), decided by the maintainer; versions 0.5.1 and earlier were released under AGPL-3.0-or-later ([ADR 0015](docs/adr/0015-license.md)).
 - The project is independent. It is not affiliated with or endorsed by Proxmox Server Solutions GmbH. Proxmox is a registered trademark of that company. The name of the platform is used only to say what the tool is for.

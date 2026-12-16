@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The transports of the notification system (ADR 0008).
 
 `build_transport` turns the configured mode into the transport that is used.

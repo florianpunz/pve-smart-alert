@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Where discovery finds devices: the device scan of smartctl and manual entries.
 
 The scan is `smartctl --scan-open --json=c`, and for every device it writes

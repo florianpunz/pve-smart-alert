@@ -1,5 +1,5 @@
 #!/usr/bin/perl
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # The notify bridge, the only part of PVE SMART Alert that touches Proxmox VE
 # internals (ADR 0008). One JSON document in, one out; the standard error is
 # the log. `--check` loads the module without sending anything.

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The run time of a run with many drives (NFR-07).
 
 NFR-07 asks that a run on a host with 24 responsive drives completes within

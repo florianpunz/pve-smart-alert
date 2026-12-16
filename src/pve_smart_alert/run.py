@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """One run of `pve-smart-alert check` (ARCHITECTURE.md section 3).
 
 Everything the run touches outside the process is a field of `Environment`,

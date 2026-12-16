@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """What the host tells about a drive besides smartctl, best effort (ADR 0005).
 
 lsblk is read once per run from the udev database, which does not wake a

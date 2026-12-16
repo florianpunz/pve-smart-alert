@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for `scripts/make_fixtures.py` (ADR 0023).
 
 The archives are built here in the layout of `scripts/collect-node-data.sh`,
@@ -152,7 +152,7 @@ def test_the_recording_describes_every_file(tmp_path: Path) -> None:
     )
 
     assert recording["origin"] == "A test"
-    assert recording["license"] == "AGPL-3.0-or-later"
+    assert recording["license"] == "MIT"
     assert recording["node"] == "pve9"
     assert recording["smartmontools"] == "7.5"
     assert recording["files"][0] == {

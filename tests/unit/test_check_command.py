@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for `check --dry-run` and `config` (FR-601, FR-405, FR-407).
 
 The dry run runs against the anonymized recordings of the fake smartctl

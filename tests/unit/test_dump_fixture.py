@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for `pve-smart-alert dump-fixture` (FR-604, NFR-14, ADR 0023).
 
 The host has identifiers in the form of real ones, made up for the tests:
@@ -87,7 +87,7 @@ def test_the_archive_records_what_the_tool_runs(host: Host, tmp_path: Path) -> N
     assert recording["node"] == "pve9"
     assert recording["collected"] == "20261007T120000Z"
     assert recording["collected_with"].startswith("pve-smart-alert dump-fixture ")
-    assert recording["license"] == "AGPL-3.0-or-later"
+    assert recording["license"] == "MIT"
     commands = {entry["file"]: entry["command"] for entry in recording["files"]}
     assert commands["lsblk.json"] == (
         "lsblk --json --output NAME,KNAME,TYPE,TRAN,RM,HOTPLUG,FSTYPE,LABEL,VENDOR,MODEL"

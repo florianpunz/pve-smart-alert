@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Test of the launcher that starts the installed tool (ADR 0013).
 
 The launcher is what `pve-smart-alert` is on a host: it sets the path of the

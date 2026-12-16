@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Installs PVE SMART Alert on a Proxmox VE host (ADR 0013):
 #   wget -qO- https://github.com/florianpunz/pve-smart-alert/releases/latest/download/install.sh | sh
 # The checksum proves integrity only, not that the package is the intended one.

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the hardware support table of docs/hardware-support.md (NFR-16).
 
 Every family carries one of the evidence labels of ADR 0016, and every

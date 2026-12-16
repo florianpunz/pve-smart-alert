@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The acceptance steps of milestone M4, as scenario tests (ROADMAP.md, ADR 0016).
 
 Each step of ROADMAP.md, "M4: State and notification policy", "Result you
