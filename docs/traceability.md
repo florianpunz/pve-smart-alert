@@ -19,8 +19,8 @@ The column "Verification" repeats the method of REQUIREMENTS.md: T automated tes
 NFR-19 asks that everything that lands in the repository is in English. By the maintainer's decision of 2026-12-16, this inspection-only requirement counts for result 2 when a dated inspection record is here.
 
 - **Checked:** every tracked file of the repository at the 2026-12-17 working state (`git ls-files`), excluding anonymized fixtures below `tests/fixtures/` and the binary `docs/img/banner.png`; code, comments, Markdown, configuration, Debian metadata, systemd units, workflows and commit subjects of `main`. Searched for German umlauts (`äöüßÄÖÜ`) and common German words, and read the last commit subjects of `main`.
-- **Found:** five lines of German test data in three test files: `tests/integration/test_notify_bridge.py` (lines 181 and 186), `tests/unit/test_model.py` (line 130) and `tests/unit/test_transports.py` (line 312). Nothing else: no non-English Markdown, comment, message or commit subject.
-- **Result:** the five lines were replaced by English text that keeps non-ASCII characters, so the tests still cover non-ASCII input; the fix is on the branch `chore/english-test-strings`. No finding remains.
+- **Found:** four lines of German test data in three test files: `tests/integration/test_notify_bridge.py` (lines 181 and 186), `tests/unit/test_model.py` (line 130) and `tests/unit/test_transports.py` (line 312). Nothing else: no non-English Markdown, comment, message or commit subject.
+- **Result:** the four lines were replaced by English text that keeps non-ASCII characters, so the tests still cover non-ASCII input; the fix is on the branch `chore/english-test-strings`. No finding remains.
 
 ## Requirements that no test covers
 

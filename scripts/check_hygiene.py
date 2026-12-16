@@ -129,6 +129,7 @@ LIVING_DOCUMENTS: Final = frozenset(
         "REQUIREMENTS.md",
         "ROADMAP.md",
         "SECURITY.md",
+        "THIRD-PARTY-NOTICES.md",
         "docs/adr/README.md",
         "docs/check-catalog.md",
         "docs/hardware-support.md",
@@ -297,6 +298,8 @@ def check_relative_links(relative: str, path: Path, lines: Sequence[str]) -> lis
 
 def check_root(root: Path) -> list[Finding]:
     """Return every rule violation below ``root``."""
+    # A question counts as known while OPEN-QUESTIONS.md still names it, in
+    # its table or as an answered one in its prose.
     questions_file = root / "OPEN-QUESTIONS.md"
     question_lines = read_lines(questions_file) or []
     known_questions = frozenset(QUESTION_ID.findall("\n".join(question_lines)))

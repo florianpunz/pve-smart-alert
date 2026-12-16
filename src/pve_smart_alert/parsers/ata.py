@@ -32,9 +32,8 @@ from pve_smart_alert.parsers.common import (
 )
 from pve_smart_alert.parsers.wear import WEAR_METRIC, WEB_INTERFACE_METRIC, ata_wear
 
-# The raw value of attribute 188 packs several counters on some drives. Where
-# smartctl writes "N (a/b/c)", the first number is the total. A raw16 string
-# prints the three 16-bit words high to low, and the last word is the total
+# Attribute 188 packs counters on some drives: in "N (a/b/c)" the first
+# number is the total, in a raw16 string "a b c" the last word is the total
 # (ADR 0045, docs/check-catalog.md).
 _TIMEOUT_STRING: Final = re.compile(r"([0-9]+) \([0-9]+/[0-9]+/[0-9]+\)")
 _TIMEOUT_RAW16: Final = re.compile(r"[0-9]+ [0-9]+ ([0-9]+)")
