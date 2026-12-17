@@ -14,7 +14,7 @@ By the maintainer's decision of 2026-12-16, a default changes only when recorded
 - **Temperature (Q-T4):** `hdd 50/60`, `ssd 60/70`, `nvme 70/80` with confirmation in two runs. The drives of `pve5`, `pve6` and `pve7` produced no false alert from 2026-11-01 to 2026-12-09 (`ROADMAP.md`, M7 result 3), and no recording puts a healthy drive near a limit. Using the limits a drive reports itself would change user-visible behavior without a need shown by data; the question stays open for after 1.0.
 - **Defect counters on SATA SSDs (Q-T2):** the thresholds come from hard disk data and no public SSD table was found. The SATA SSDs of the cluster stayed below every threshold for more than five weeks; changing them for SSDs would rest on a guess.
 - **Grown defects on SAS drives (Q-T3):** the recordings of [Research 08](research/08-public-recordings.md) show 0 on healthy SAS drives, 56 on one SAS hard disk (notice at 1) and 260 on a parallel SCSI drive (warning at 100). No failure-rate data exists, and the pool of recordings is too small to move the numbers.
-- **`scsi.uncorrected_errors` and `scsi.pending_defects` (Q-T5):** every healthy recording has 0, the parallel SCSI drive with driven defects has 536 uncorrected errors. Warning at the first one stays; no recording supports a second number.
+- **`scsi.uncorrected_errors` and `scsi.pending_defects` (Q-T5):** every healthy recording has 0, the parallel SCSI drive with 260 grown defects has 536 uncorrected errors. Warning at the first one stays; no recording supports a second number.
 
 Q-T2 to Q-T5 stay in [OPEN-QUESTIONS.md](../OPEN-QUESTIONS.md), marked for after 1.0, where only fleet feedback or further recordings can answer them.
 
