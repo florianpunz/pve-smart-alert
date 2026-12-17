@@ -1,17 +1,17 @@
 Package: pve-smart-alert
-Version: 0.5.1
+Version: 1.0.0
 Architecture: all
 Maintainer: Florian Punz <39314759+florianpunz@users.noreply.github.com>
-Installed-Size: 593
+Installed-Size: 562
 Depends: python3 (>= 3.11), perl, smartmontools (>= 7.0), libpve-notify-perl
 Homepage: https://github.com/florianpunz/pve-smart-alert
 Priority: optional
 Section: admin
-Filename: pool/main/p/pve-smart-alert/pve-smart-alert_0.5.1_all.deb
-Size: 140656
-SHA256: 84c72ed715755d6e70a09c66bb6ae4e829e25a0b082cdb590693833bb26a244a
-SHA1: 050248a6a63a1fc099b69071b4156731da3cb3a0
-MD5sum: dd7709ccb101f0b04553d8c64cb708fa
+Filename: pool/main/p/pve-smart-alert/pve-smart-alert_1.0.0_all.deb
+Size: 131434
+SHA256: 1560dff9ec4849facc45087b7c3f2a3f06cc04717bc17597358c8285b4ea3cf8
+SHA1: 4268328a8dfb397cc549d7e1a780ad1e8e56a304
+MD5sum: 8cb6d594657e7d7eac321317fc494ddd
 Description: SMART drive alerts for Proxmox VE
  PVE SMART Alert reads the SMART data of all drives of a Proxmox VE host at
  regular intervals, evaluates it against thresholds that predict failure, and
