@@ -111,6 +111,10 @@ wget -qO /tmp/pve-smart-alert.deb https://github.com/florianpunz/pve-smart-alert
 After the installation:
 
 - The first check runs at once and sends one summary; then a timer runs it every 30 minutes.
+- `pve-smart-alert status` shows the active conditions, and `journalctl -u pve-smart-alert.service -n 5`
+  shows the last run and whether its notification was sent.
+- An upgrade from 0.5.x asks about `/etc/pve-smart-alert/config.toml`, because the package ships
+  that file with a new license header; keep your own version (answer `N`).
 - On Proxmox VE 9 no other package is pulled in. `apt purge pve-smart-alert` removes
   everything, configuration and state included. To remove the repository as well:
   `rm -f /etc/apt/sources.list.d/pve-smart-alert.list /usr/share/keyrings/pve-smart-alert-archive-keyring.gpg /etc/apt/apt.conf.d/51pve-smart-alert-unattended-upgrades && apt update`.
