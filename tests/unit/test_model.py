@@ -127,7 +127,7 @@ def test_a_long_field_value_of_control_characters_is_cut_at_a_boundary() -> None
 
 
 def test_sanitize_keeps_characters_that_are_not_ascii() -> None:
-    assert sanitize_field_value("Festplatte Größe") == "Festplatte Größe"
+    assert sanitize_field_value("Drive café") == "Drive café"
 
 
 def test_fields_always_carry_type_and_hostname() -> None:

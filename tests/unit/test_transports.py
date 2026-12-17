@@ -309,7 +309,7 @@ def test_mail_is_handed_to_the_mail_command(sendmail: Path) -> None:
 def test_mail_with_characters_outside_ascii_is_encoded(sendmail: Path) -> None:
     runner = FakeRunner()
     notification = make_notification(
-        subject="PVE SMART Alert: Laufwerk schlägt fehl", body="Zustand: schlecht"
+        subject="PVE SMART Alert: drive needs attention — failure", body="State: degraded"
     )
 
     MailTransport(sendmail_path=sendmail, runner=runner).send(notification)
