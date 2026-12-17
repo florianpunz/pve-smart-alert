@@ -139,6 +139,46 @@ def test_an_attribute_failing_now_is_named() -> None:
     assert snapshot.failing_attributes[0].prefailure is attribute["flags"]["prefailure"]
 
 
+def timeouts_with(raw_value: int, raw_string: str) -> int | None:
+    document: dict[str, object] = {
+        "model_name": "Some Drive",
+        "ata_smart_attributes": {
+            "table": [
+                {
+                    "id": 188,
+                    "name": "Command_Timeout",
+                    "value": 100,
+                    "worst": 100,
+                    "thresh": 0,
+                    "when_failed": "",
+                    "flags": {},
+                    "raw": {"value": raw_value, "string": raw_string},
+                }
+            ]
+        },
+    }
+    snapshot = parse(document, access=DeviceAccess("/dev/sda", "sat", "ATA"), collection=COLLECTION)
+    return snapshot.metrics.get("ata.command_timeouts")
+
+
+def test_a_raw16_timeout_value_counts_its_total_word() -> None:
+    # smartctl -v 188,raw16 prints word 2, word 1, word 0; the low word is
+    # the total count (Seagate attribute 188 layout, ADR 0045).
+    assert timeouts_with(0x0001000500AC, "1 5 172") == 172
+    assert timeouts_with(0x002300230023, "35 35 35") == 35
+    assert timeouts_with(0x000100010001, "1 1 1") == 1
+    assert timeouts_with(0, "0 0 0") == 0
+
+
+def test_the_packed_timeout_string_keeps_its_first_number() -> None:
+    assert timeouts_with(600, "600 (0/600/0)") == 600
+    assert timeouts_with(0, "0 (0/0/0)") == 0
+
+
+def test_a_plain_raw48_timeout_value_is_the_count_itself() -> None:
+    assert timeouts_with(42, "42") == 42
+
+
 # NVMe
 
 

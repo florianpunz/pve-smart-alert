@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Attribute 188 (command timeouts) is decoded when smartctl prints it as three 16-bit words (`a b c`): the last number, the low word, is the total count. Before, the packed 48-bit value was compared with the threshold, so a healthy drive with a single timeout could be reported as a warning ([ADR 0045](docs/adr/0045-decoding-attribute-188-raw16.md)).
 - The notice `tool.unsupported_controller` names the setting that switches it off as `checks."tool.unsupported_controller".enabled = false`, a line that is valid TOML and can be pasted into the configuration as it is; before, the notice put a table header and a key on one line, which the configuration rejected as a syntax error ([ADR 0040](docs/adr/0040-switch-off-line-as-a-dotted-key.md)).
 
 ## [0.5.1] - 2026-11-03

@@ -48,6 +48,7 @@ An accepted record is not rewritten. A changed decision gets a new record that s
 | [0042](0042-short-code-comments.md) | Short code comments | Accepted | The shape of a comment and a docstring, where longer reasoning lives, and how it is referenced |
 | [0043](0043-apt-repository-on-github-pages.md) | An APT repository on GitHub Pages | Accepted | Where the APT repository is hosted, how it is built and signed, and that it keeps the newest version only |
 | [0044](0044-license-mit.md) | License MIT | Accepted | License of the project from the first release after 0.5.1, and which fixtures keep another license |
+| [0045](0045-decoding-attribute-188-raw16.md) | Decode the three 16-bit counters of attribute 188 | Accepted | Which number of a raw16 timeout value counts as the total |
 
 ## Confirmed by the maintainer
 
