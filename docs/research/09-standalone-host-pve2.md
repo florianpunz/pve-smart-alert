@@ -33,3 +33,8 @@ On 2026-11-03, with the test build `0.5.0~dev6`: the first run monitors all four
 - `lsblk -d -o NAME,MODEL,SIZE,TRAN,TYPE,ROTA`
 - `pve-smart-alert scan`, `check --dry-run`, `doctor`, `status`, `test-notification`, `dump-fixture --all`
 - `apt-get install`, `apt-get purge` of the test builds `0.5.0~dev5` and `0.5.0~dev6`
+
+
+## Addition of 2026-12-17: the host software today
+
+On 2026-12-17 `pve2` runs Proxmox VE 9.3.1 (kernel 7.0.14-32-pve) with smartmontools 7.5-pve2 (smartctl 7.5, 2025-04-30), read with `pveversion`, `smartctl --version` and `dpkg -l smartmontools`. The host was updated by the maintainer since the recording of 2026-11-03; the drives and the device that the scan omits are unchanged in the note above. The results of 2026-11-03 were recorded on Proxmox VE 9.1.1 with smartmontools 7.4.
