@@ -1,8 +1,8 @@
 # Requirements traceability
 
 Which tests, CI checks and acceptance steps relate to each requirement of [REQUIREMENTS.md](../REQUIREMENTS.md), and which requirements no test covers.
-Milestone M7 asks that every requirement have a passing test or a ticked acceptance step ([ROADMAP.md](../ROADMAP.md), M7, result 2); this table is the starting point for that check, not its result.
-It is a snapshot, made on 2026-10-17: it is made again for the release, not brought up to date with every change. Whether an acceptance step has passed is recorded only in ROADMAP.md.
+Milestone M7 asks that every requirement have a passing test or a ticked acceptance step ([ROADMAP.md](../ROADMAP.md), M7, result 2); this table is the traceability record for that check.
+It is a snapshot, made on 2026-12-17 for version 1.0.0. Whether an acceptance step has passed is recorded only in ROADMAP.md.
 
 How the columns were made:
 
@@ -20,7 +20,7 @@ NFR-19 asks that everything that lands in the repository is in English. By the m
 
 - **Checked:** every tracked file of the repository at the 2026-12-17 working state (`git ls-files`), excluding anonymized fixtures below `tests/fixtures/` and the binary `docs/img/banner.png`; code, comments, Markdown, configuration, Debian metadata, systemd units, workflows and commit subjects of `main`. Searched for German umlauts (`äöüßÄÖÜ`) and common German words, and read the last commit subjects of `main`.
 - **Found:** four lines of German test data in three test files: `tests/integration/test_notify_bridge.py` (lines 181 and 186), `tests/unit/test_model.py` (line 130) and `tests/unit/test_transports.py` (line 312). Nothing else: no non-English Markdown, comment, message or commit subject.
-- **Result:** the four lines were replaced by English text that keeps non-ASCII characters, so the tests still cover non-ASCII input; the fix is on the branch `chore/english-test-strings`. No finding remains.
+- **Result:** the four lines were replaced by English text that keeps non-ASCII characters, so the tests still cover non-ASCII input; the fix is merged in pull request #62. No finding remains.
 
 ## Requirements that no test covers
 
@@ -29,17 +29,11 @@ A requirement is listed here when no test cites it, no section or module names i
 | ID | Verification | Acceptance step | What is missing |
 | --- | --- | --- | --- |
 | NFR-02 | A | M7 result 5 | Nothing: it is verified by its acceptance step alone |
-| NFR-07 | T, A | – | No test and no acceptance step measures a run with 24 drives |
-| NFR-19 | I | – | Nothing: it is verified by inspection alone (the hard rules of CLAUDE.md) |
+| NFR-19 | I | – | Nothing: it is verified by inspection alone (the record above and the hard rules of CLAUDE.md) |
 
 ## Requirements whose acceptance step ROADMAP.md does not have
 
-REQUIREMENTS.md names A for these requirements, but no step or result of a milestone checklist in ROADMAP.md verifies them on a host.
-
-| ID | Verification | What is missing |
-| --- | --- | --- |
-| NFR-07 | T, A | No step measures a run with 24 drives |
-| NFR-09 | I, A | The unit sets the priorities (see the table); no step checks on a host that no process of the tool remains between runs |
+REQUIREMENTS.md names A for these requirements, but no step or result of a milestone checklist in ROADMAP.md verifies them on a host. None: NFR-07 has M7 result 6, NFR-09 has M7 result 7, and every other requirement marked A has its step or result in the table below.
 
 ## All requirements
 
@@ -59,7 +53,7 @@ REQUIREMENTS.md names A for these requirements, but no step or result of a miles
 | FR-202 | T | test_a_drive_that_does_not_answer_is_ended (test_collect.py) | – | – | – |
 | FR-203 | T | test_a_recorded_ata_drive_is_read (test_collect.py)<br>test_a_standby_exit_is_standby_for_every_device_type (test_collect.py)<br>test_the_cciss_type_decides_over_the_protocol (test_collect.py)<br>test_the_type_of_another_controller_decides_over_the_protocol (test_collect.py)<br>test_a_cciss_drive_is_read_with_the_standby_check (test_collect.py)<br>test_a_drive_in_standby_keeps_its_state (test_planner.py)<br>test_three_standby_answers_in_a_row_are_not_failures (test_probes.py)<br>test_the_probe_does_not_wake_a_sleeping_drive (test_probes.py)<br>test_a_sleeping_drive_keeps_the_probe_going (test_probes.py)<br>test_the_manual_pass_through_scenario (test_scenarios.py) | – | – | – |
 | FR-204 | T | – | – | test_an_nvme_drive_is_read_through_its_controller (test_collect.py) (the call names `/dev/nvme0`)<br>test_every_drive_of_a_node_is_found_once (test_discovery.py) (the recorded scans, which name the controller; no test gives a scan that lists a namespace) | – |
-| FR-205 | T | – | section test_discovery.py: When parts of the host fail (FR-205) | – | M2 step 4 |
+| FR-205 | T | test_an_answer_with_deeply_nested_brackets_is_unreadable (test_collect.py)<br>test_a_program_that_survives_the_kill_does_not_hold_the_run (test_process.py) | section test_discovery.py: When parts of the host fail (FR-205) | – | M2 step 4 |
 | FR-206 | T | test_a_check_without_input_is_not_applicable (test_checks.py)<br>test_a_snapshot_knows_only_what_it_is_given (test_model.py)<br>test_missing_sections_leave_the_values_out (test_parsers.py) | section test_checks.py: The model: applicability, missing data, severities (FR-301, FR-302, FR-206) | – | – |
 | FR-301 | T | – | section test_checks.py: The model: applicability, missing data, severities (FR-301, FR-302, FR-206) | – | M3 step 1 |
 | FR-302 | T | – | section test_checks.py: The model: applicability, missing data, severities (FR-301, FR-302, FR-206) | – | – |
@@ -79,7 +73,7 @@ REQUIREMENTS.md names A for these requirements, but no step or result of a miles
 | FR-404 | T | test_config_show_names_the_origin_of_each_value (test_check_command.py)<br>test_the_confirmation_count_is_set_per_check (test_config.py) | section test_config.py: The settings of the notification policy (FR-404, ADR 0009) | – | – |
 | FR-405 | T | – | module test_check_command.py | test_an_unknown_section_is_an_error (test_config.py) (unknown sections)<br>test_the_line_of_an_unknown_key_is_reported (test_config.py) (unknown keys, with key and line)<br>test_a_wrong_type_is_an_error (test_config.py) (wrong types)<br>test_a_threshold_must_be_a_whole_number_of_zero_or_more (test_config.py) (out-of-range values)<br>test_an_unknown_check_is_an_error (test_config.py) (unknown check identifiers)<br>test_the_line_of_an_unknown_check_is_reported (test_config.py) (with its line)<br>test_invalid_toml_is_an_error (test_config.py) (a file that is not TOML) | M3 step 4 |
 | FR-406 | T | test_the_dry_run_uses_the_last_good_configuration (test_check_command.py)<br>test_the_dry_run_names_the_built_in_defaults_without_a_last_good_configuration (test_check_command.py)<br>test_config_show_works_with_an_invalid_file (test_check_command.py)<br>test_an_unusable_configuration_warns_and_a_run_continues (test_doctor.py) | section test_config.py: The last good configuration (ADR 0011, FR-406) | – | M3 step 4 |
-| FR-407 | T | – | module test_check_command.py | – | M3 step 4 |
+| FR-407 | T | test_config_show_writes_a_selector_as_a_string_that_can_be_copied_back (test_check_command.py) | module test_check_command.py | – | M3 step 4 |
 | FR-408 | T | test_config_show_lists_the_conditions_of_the_tool (test_check_command.py) | section test_config.py: The enabled state of a condition of the tool (ADR 0031, FR-408)<br>section test_controllers.py: Switching the condition off (FR-408, ADR 0031) | – | – |
 | FR-501 | A | – | – | test_severity_mapping_follows_the_decision_record (test_model.py) (the mapping)<br>test_a_notification_reaches_the_module (test_notify_bridge.py) (severity and fields reach a stand-in of `PVE::Notify`) | M1 step 2 |
 | FR-502 | T, A | test_a_drive_message_carries_the_fields_of_the_drive (test_render.py) | – | – | M1 step 3 |
@@ -102,7 +96,7 @@ REQUIREMENTS.md names A for these requirements, but no step or result of a miles
 | FR-519 | A | – | – | test_a_failure_is_reported_to_root (test_report_failure.py)<br>test_a_second_failure_on_the_same_day_sends_nothing (test_report_failure.py) (both with a stand-in mail command and journal) | M5 step 6 |
 | FR-520 | T, A | test_a_name_of_proxmox_leads_back_to_the_severity_of_the_tool (test_model.py) | – | the tests of test_test_notification.py | M1 step 2, M2 step 5 |
 | FR-601 | T | test_the_dry_run_changes_nothing (test_acceptance_m4.py) | module test_check_command.py | – | M3 step 1 |
-| FR-602 | T | test_status_shows_the_active_conditions_as_json (test_acceptance_m4.py) | – | – | M4 step 9 |
+| FR-602 | T | test_status_shows_the_active_conditions_as_json (test_acceptance_m4.py) | module test_status.py | – | M4 step 9 |
 | FR-603 | T, A | test_the_controllers_are_read_from_the_sysfs_it_is_given (test_doctor.py) | section test_doctor.py: The state file (FR-603)<br>section test_doctor.py: Proxmox VE and smartd (FR-603, ADR 0002, ADR 0012)<br>module test_doctor.py | – | M1 step 5, M2 step 5 |
 | FR-604 | T | – | module test_dump_fixture.py | – | M2 step 3 |
 | FR-605 | T | test_a_second_run_while_one_holds_the_lock_is_skipped (test_acceptance_m4.py) | – | – | – |
@@ -119,9 +113,9 @@ REQUIREMENTS.md names A for these requirements, but no step or result of a miles
 | NFR-04 | I, T | – | – | test_a_type_that_writes_to_the_drive_is_refused (test_config.py)<br>test_a_type_that_writes_to_the_drive_never_reaches_smartctl (test_discovery.py) (the one known writing case) | – |
 | NFR-05 | T, A | – | – | test_the_fallback_takes_over_and_names_the_reason (test_transports.py) (the fallback, not a host whose bridge fails) | M1 step 4 |
 | NFR-06 | I | – | – | test_no_byte_code_is_left_behind (test_launcher.py) (no compiled code written at run time, not the standard-library imports)<br>the step "No byte code in the package" and the check of the installed tree in the package job of CI (no compiled code in the package) | – |
-| NFR-07 | T, A | – | – | – | – |
+| NFR-07 | T, A | test_every_scenario_is_in_the_table (test_hardware_support.py) | module test_run_time.py | – | M7 result 6 |
 | NFR-08 | T | – | – | test_priority_and_run_time_are_limited (test_units.py) (`TimeoutStartSec=15min`) | – |
-| NFR-09 | I, A | – | – | test_priority_and_run_time_are_limited (test_units.py) (`Nice`, I/O class and priority) | – |
+| NFR-09 | I, A | – | – | test_priority_and_run_time_are_limited (test_units.py) (`Nice`, I/O class and priority) | M7 result 7 |
 | NFR-10 | T | test_the_tool_has_its_own_message_besides_the_drives (test_planner.py) | section test_planner.py: Grouping (FR-514, FR-515, NFR-10) | – | M4 step 8 |
 | NFR-11 | T | test_a_failed_write_leaves_the_previous_file (test_state.py) | module test_state.py | – | – |
 | NFR-12 | T | test_a_corrupt_state_file_is_set_aside_and_reported_once (test_acceptance_m4.py)<br>test_a_reset_state_is_mentioned_in_the_summary (test_planner.py)<br>test_a_corrupt_file_is_set_aside (test_state.py) | module test_state.py | – | M4 step 10 |
@@ -131,7 +125,7 @@ REQUIREMENTS.md names A for these requirements, but no step or result of a miles
 | NFR-16 | I, T | – | module test_hardware_support.py | – | – |
 | NFR-17 | A | – | – | test_the_service_waits_for_pmxcfs_but_does_not_need_it (test_units.py) (the unit, not a node without quorum) | M5 step 8 |
 | NFR-18 | T | – | – | test_the_timer_runs_3_minutes_after_boot_and_then_every_30_minutes (test_units.py) (the interval, not the delay)<br>test_the_temperature_needs_two_runs_before_it_is_notified (test_planner.py) (a confirmation count, not the delay) | – |
-| NFR-19 | I | – | – | – | – |
+| NFR-19 | I | – | – | – | inspection record above (2026-12-17) |
 | NFR-20 | T | test_every_fixture_has_a_recorded_source (test_fixtures.py) | – | test_a_missing_license_identifier_is_reported (test_check_hygiene.py) (with `make hygiene` in CI) | – |
 | NFR-21 | I | – | – | test_the_catalog_holds_the_identifiers_of_the_docs (test_checks.py) (the check identifiers, fixed in the test, not compared with an earlier release)<br>test_the_notifications_of_the_tool (test_routing.py) (the field names, fixed in the test) | – |
 | NFR-22 | T | – | – | `make check` in CI (ruff, and mypy in strict mode) | – |
