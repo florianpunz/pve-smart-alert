@@ -5,7 +5,9 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-17
+
+First stable release. It installs from the signed APT repository or with the one-command installation, runs on Proxmox VE 9.x with smartmontools 7.0 or newer, and reports SATA, SAS and NVMe drives through the Proxmox VE notification system. Upgrading from 0.5.x keeps `config.toml`, `state.json` and `last-good-config.json`; no first-run summary is sent again.
 
 ### Added
 
@@ -17,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A process that does not end after its timeout and survives the kill because it is stuck in disk I/O no longer holds the run: the second wait is limited to two seconds and the run continues; a deeply nested JSON value from smartctl is treated as an unreadable drive instead of ending the run with a recursion error (FR-205).
 - Attribute 188 (command timeouts) is decoded when smartctl prints it as three 16-bit words (`a b c`): the last number, the low word, is the total count. Before, the packed 48-bit value was compared with the threshold, so a healthy drive with a single timeout could be reported as a warning ([ADR 0045](docs/adr/0045-decoding-attribute-188-raw16.md)).
 - The notice `tool.unsupported_controller` names the setting that switches it off as `checks."tool.unsupported_controller".enabled = false`, a line that is valid TOML and can be pasted into the configuration as it is; before, the notice put a table header and a key on one line, which the configuration rejected as a syntax error ([ADR 0040](docs/adr/0040-switch-off-line-as-a-dotted-key.md)).
 
@@ -113,6 +116,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The finding `smart.disabled` of a drive behind a controller names the command with its type, such as `smartctl -s on -d aacraid,0,0,2 /dev/sdc`; without it the command addressed the logical volume or the controller.
 - A JMicron RAID type, `jmb39x`, `jmb39x-q`, `jmb39x-q2` or `jms56x`, never reaches smartctl: a manual entry with it is refused as invalid configuration, and a last good configuration drops it. smartctl reads such a drive by writing to a sector of the RAID volume, and the tool only reads drives ([ADR 0012](docs/adr/0012-read-only-and-coexistence-with-smartd.md)).
 
-[Unreleased]: https://github.com/florianpunz/pve-smart-alert/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/florianpunz/pve-smart-alert/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/florianpunz/pve-smart-alert/releases/tag/v1.0.0
 [0.5.1]: https://github.com/florianpunz/pve-smart-alert/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/florianpunz/pve-smart-alert/releases/tag/v0.5.0

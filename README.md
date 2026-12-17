@@ -14,9 +14,9 @@ SMART drive alerts for Proxmox VE. `pve-smart-alert` checks every drive of a hos
 every 30 minutes and reports problems through the Proxmox VE notification system,
 with real severities and without repeating itself.
 
-> **Status: pre-1.0.** Release `0.5.1` is tested on a standalone host and a
-> three-node cluster; SAS and hardware RAID are tested on recorded data.
-> Version 1.0, the release meant for regular use, is in progress: [ROADMAP.md](ROADMAP.md).
+> **Status: 1.0.0.** The first stable release, tested on a standalone host and
+> a three-node cluster; SAS and hardware RAID are tested on recorded data
+> ([hardware support](docs/hardware-support.md)). What comes next is in [ROADMAP.md](ROADMAP.md).
 
 ## Why
 
@@ -101,7 +101,7 @@ wget -qO- https://github.com/florianpunz/pve-smart-alert/releases/latest/downloa
 ```
 
 The script verifies the checksum and installs the package with apt;
-`PVE_SMART_ALERT_VERSION=0.5.1` pins a version. Without the script:
+`PVE_SMART_ALERT_VERSION=1.0.0` pins a version. Without the script:
 
 ```sh
 wget -qO /tmp/pve-smart-alert.deb https://github.com/florianpunz/pve-smart-alert/releases/latest/download/pve-smart-alert.deb \

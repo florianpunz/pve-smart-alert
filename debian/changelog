@@ -1,3 +1,12 @@
+pve-smart-alert (1.0.0) unstable; urgency=medium
+
+  * Release 1.0.0: first stable release. It installs from the signed APT
+    repository, is licensed under MIT (ADR 0044), decodes attribute 188 in its
+    raw16 form (ADR 0045) and names the switch-off line of
+    tool.unsupported_controller as valid TOML (ADR 0040).
+
+ -- Florian Punz <39314759+florianpunz@users.noreply.github.com>  Thu, 17 Dec 2026 08:30:00 +0100
+
 pve-smart-alert (0.5.1) unstable; urgency=medium
 
   * Release 0.5.1: the fixes of the security review of milestone M7. A device
