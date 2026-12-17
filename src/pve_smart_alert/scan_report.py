@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The report of `pve-smart-alert scan` (FR-108).
 
 One block per device, in discovery order: name, type, source, outcome and, for

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the repository check in ``scripts/check_version_sync.py``."""
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ CHECK = REPOSITORY_ROOT / "scripts" / "check_version_sync.py"
 VERSION_MODULE = Path("src/pve_smart_alert/__init__.py")
 CHANGELOG = Path("debian/changelog")
 
-SPDX_LINE = "# SPDX-License-Identifier: AGPL-3.0-or-later\n"
+SPDX_LINE = "# SPDX-License-Identifier: MIT\n"
 CHANGELOG_TAIL = (
     "\n"
     "  * Initial release.\n"

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the notification planner: every rule of ADR 0009 (NFR-15).
 
 The planner is driven as a state machine with an injected clock: each run

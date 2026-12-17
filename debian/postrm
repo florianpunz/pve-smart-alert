@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # On purge, removes only the paths of the tool: configuration, state, runtime
 # directory and the package directory (ADR 0012, ADR 0035). Everything else
 # under /usr and /etc/pve belongs to dpkg.

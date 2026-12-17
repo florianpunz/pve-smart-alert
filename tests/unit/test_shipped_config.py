@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the two configuration files the package ships (ADR 0011).
 
 They are the only files of the tool that an administrator reads without having

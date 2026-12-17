@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The frame of the scenario tests (ADR 0016).
 
 A scenario test runs the program once per step of a scenario of

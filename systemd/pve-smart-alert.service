@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # One run of the drive health check, started by pve-smart-alert.timer (ADR 0006)
 # and never enabled. Exit status 3 means another run holds the lock (FR-605);
 # every other non-zero status is a failure that the failure unit reports.

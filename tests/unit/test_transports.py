@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the transports (ADR 0008).
 
 Neither a bridge nor a mail command is needed: the process runner is a

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Turn recordings into anonymized fixtures, or import the test data of another project.
 
 Fixtures are written by this script or by `dump-fixture`, never by hand
@@ -21,7 +21,7 @@ from typing import Final
 from pve_smart_alert.anonymize import AnonymizationError
 from pve_smart_alert.recording import Recording, anonymize, write_directory
 
-DEFAULT_LICENSE: Final = "AGPL-3.0-or-later"
+DEFAULT_LICENSE: Final = "MIT"
 COLLECTED_WITH: Final = "scripts/collect-node-data.sh"
 # The command scripts/collect-node-data.sh records the block devices with.
 LSBLK_COMMAND: Final = "lsblk -J -O"
@@ -29,8 +29,8 @@ LSBLK_COMMAND: Final = "lsblk -J -O"
 CONTROLLER: Final = "none, directly attached"
 ANONYMIZED_WITH: Final = "scripts/make_fixtures.py (ADR 0023)"
 IMPORTED_WITH: Final = "scripts/make_fixtures.py import (ADR 0023, ADR 0026)"
-# The licenses whose data can be part of a project under AGPL-3.0-or-later
-# (ADR 0026). Anything else is refused.
+# The licenses under which imported test data is kept as separate files with
+# their own license (ADR 0026, ADR 0044). Anything else is refused.
 COMPATIBLE_LICENSES: Final = frozenset(
     {
         "AGPL-3.0-or-later",
@@ -119,7 +119,7 @@ def import_main(argv: Sequence[str]) -> int:
     arguments = parser.parse_args(argv)
 
     if arguments.license not in COMPATIBLE_LICENSES:
-        print(f"not written: {arguments.license} is not a compatible license", file=sys.stderr)
+        print(f"not written: {arguments.license} is not an accepted license", file=sys.stderr)
         return 1
     if not arguments.license_file.is_file():
         print(f"not written: no license text at {arguments.license_file}", file=sys.stderr)

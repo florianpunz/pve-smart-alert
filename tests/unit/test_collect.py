@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the collector (ADR 0004).
 
 They run the real process code against `tests/fake-smartctl`, which replays

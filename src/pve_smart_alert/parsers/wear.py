@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The wear value of an SSD and where it comes from (ADR 0021, FR-312).
 
 The first source a drive reports wins: `endurance_used.current_percent` of

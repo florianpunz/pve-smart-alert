@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The parser for NVMe drives (ADR 0004).
 
 The values of the SMART health log become metrics named `nvme.*`. The

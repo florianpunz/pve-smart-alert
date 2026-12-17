@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The self-diagnosis of `pve-smart-alert doctor` (FR-603).
 
 Every check answers one line with a status. What a check cannot decide on

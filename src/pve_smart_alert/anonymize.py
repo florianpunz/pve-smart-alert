@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Anonymization of recordings (ADR 0023, ADR 0026).
 
 One `Anonymizer` handles one archive: identifying values get a placeholder

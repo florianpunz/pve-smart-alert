@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Rendering the subject and the body of a notification (ADR 0008).
 
 The tool renders both texts itself and the templates only pass them through,

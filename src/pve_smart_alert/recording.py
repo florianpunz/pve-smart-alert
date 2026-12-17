@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """An anonymized recording of one host (ADR 0016, ADR 0023).
 
 A recording is the device scan, one drive output per device and the block

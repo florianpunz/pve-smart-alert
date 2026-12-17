@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the HPE Smart Array probe (FR-103, ADR 0032).
 
 No host with such a controller was ever recorded (Research 08), so the probe

@@ -10,12 +10,12 @@ The recordings of the maintainer were written by [`scripts/make_fixtures.py`](..
 
 | Directory | Origin | Changes | License |
 | --- | --- | --- | --- |
-| `direct/test-cluster-pve5` | [Research 06](../../docs/research/06-test-cluster-recordings.md): the test cluster of the maintainer, node `pve5`, recorded on 2026-10-05 by the collection script. Fanxiang S301 256GB | Anonymized | AGPL-3.0-or-later |
-| `direct/test-cluster-pve6` | Same, node `pve6`. Samsung SSD 750 EVO 500GB, WDC PC SN720 | Anonymized | AGPL-3.0-or-later |
-| `direct/test-cluster-pve7` | Same, node `pve7`. Samsung SSD 850 EVO 250GB, two Samsung MZVLW256HEHP (PM961) | Anonymized | AGPL-3.0-or-later |
-| `direct/standalone-pve1` | [Research 07](../../docs/research/07-standalone-host-pve1.md): the standalone test host `pve1` of the maintainer, not part of the test cluster, recorded on 2026-10-08 by the collection script. Intenso SSD; a USB device that the scan does not list | Anonymized | AGPL-3.0-or-later |
-| `direct/failing-hdd` | Derived by hand from the recording of `test-cluster-pve7`: a hard disk that fails several checks at once, for the tests of the evaluation of milestone M3 and its acceptance step 2. Identity and values replaced, derived on 2026-10-12 | Anonymized and modified | AGPL-3.0-or-later |
-| `hba/maintainer-truenas` | [Research 08](../../docs/research/08-public-recordings.md), additions of 2026-10-16: the TrueNAS host `truenas` of the maintainer, own hardware, recorded on 2026-10-16 at 14:52 UTC through the read-only wrapper of the host, with the call of smartctl that the tool makes, not by the collection script. It replaces the recording of 12:09 UTC the same day, which passed `-n standby` for every drive. Three NetApp X371 SAS SSDs behind an LSI SAS2308 HBA (`mpt2sas`) and one Samsung SSD 850 EVO 120GB on the AHCI controller, smartmontools 7.4. The SAS SSDs carry SAS addresses; the WWN of each in `lsblk` is its logical unit id (Q-R6) | Anonymized | AGPL-3.0-or-later |
+| `direct/test-cluster-pve5` | [Research 06](../../docs/research/06-test-cluster-recordings.md): the test cluster of the maintainer, node `pve5`, recorded on 2026-10-05 by the collection script. Fanxiang S301 256GB | Anonymized | MIT |
+| `direct/test-cluster-pve6` | Same, node `pve6`. Samsung SSD 750 EVO 500GB, WDC PC SN720 | Anonymized | MIT |
+| `direct/test-cluster-pve7` | Same, node `pve7`. Samsung SSD 850 EVO 250GB, two Samsung MZVLW256HEHP (PM961) | Anonymized | MIT |
+| `direct/standalone-pve1` | [Research 07](../../docs/research/07-standalone-host-pve1.md): the standalone test host `pve1` of the maintainer, not part of the test cluster, recorded on 2026-10-08 by the collection script. Intenso SSD; a USB device that the scan does not list | Anonymized | MIT |
+| `direct/failing-hdd` | Derived by hand from the recording of `test-cluster-pve7`: a hard disk that fails several checks at once, for the tests of the evaluation of milestone M3 and its acceptance step 2. Identity and values replaced, derived on 2026-10-12 | Anonymized and modified | MIT |
+| `hba/maintainer-truenas` | [Research 08](../../docs/research/08-public-recordings.md), additions of 2026-10-16: the TrueNAS host `truenas` of the maintainer, own hardware, recorded on 2026-10-16 at 14:52 UTC through the read-only wrapper of the host, with the call of smartctl that the tool makes, not by the collection script. It replaces the recording of 12:09 UTC the same day, which passed `-n standby` for every drive. Three NetApp X371 SAS SSDs behind an LSI SAS2308 HBA (`mpt2sas`) and one Samsung SSD 850 EVO 120GB on the AHCI controller, smartmontools 7.4. The SAS SSDs carry SAS addresses; the WWN of each in `lsblk` is its logical unit id (Q-R6) | Anonymized | MIT |
 
 ### Taken from the test data of other projects
 
@@ -57,7 +57,7 @@ The scenario tests replay a host from a recording above. Their steps change the 
 
 ## SCSI hosts of sysfs: `../unit/hosts.py`
 
-The trees below `/sys/class/scsi_host` that the tests of the controllers whose drives cannot be queried read ([ADR 0030](../../docs/adr/0030-controllers-whose-drives-cannot-be-queried.md)) are written by the tests into their temporary directory, from the constants in `tests/unit/hosts.py`, and for a scenario from the SCSI hosts it names in `tests/scenarios.py`, which repeat the values below: `hba-sas` those of the TrueNAS host, `onboard-sata-nvme` those of `pve7`, `unsupported-mpi3mr` those of `MPI3MR_SCSI_HOSTS`, the MegaRAID scenarios a synthetic `megaraid_sas` host 6, and `hpe-smart-array` a synthetic `hpsa` host 1 with the SCSI generic node `sg1`. They hold only the number and the driver of each SCSI host, no identifier. License AGPL-3.0-or-later.
+The trees below `/sys/class/scsi_host` that the tests of the controllers whose drives cannot be queried read ([ADR 0030](../../docs/adr/0030-controllers-whose-drives-cannot-be-queried.md)) are written by the tests into their temporary directory, from the constants in `tests/unit/hosts.py`, and for a scenario from the SCSI hosts it names in `tests/scenarios.py`, which repeat the values below: `hba-sas` those of the TrueNAS host, `onboard-sata-nvme` those of `pve7`, `unsupported-mpi3mr` those of `MPI3MR_SCSI_HOSTS`, the MegaRAID scenarios a synthetic `megaraid_sas` host 6, and `hpe-smart-array` a synthetic `hpsa` host 1 with the SCSI generic node `sg1`. They hold only the number and the driver of each SCSI host, no identifier. License MIT.
 
 | Constant | Origin |
 | --- | --- |
@@ -68,11 +68,11 @@ The trees below `/sys/class/scsi_host` that the tests of the controllers whose d
 
 ## Rendered notifications: `golden/`
 
-The subject, the metadata fields and the body of every kind of notification, written by the renderer from plans that the tests in `tests/unit/test_render.py` build by hand ([ADR 0016](../../docs/adr/0016-test-strategy.md): rendering is compared with golden files). The drives in them are made up, with the placeholder serial numbers of the anonymization. A change to the text or the fields of a notification updates these files: `PVE_SMART_ALERT_UPDATE_GOLDEN=1 make test` writes them, and the diff is reviewed with the change. License AGPL-3.0-or-later.
+The subject, the metadata fields and the body of every kind of notification, written by the renderer from plans that the tests in `tests/unit/test_render.py` build by hand ([ADR 0016](../../docs/adr/0016-test-strategy.md): rendering is compared with golden files). The drives in them are made up, with the placeholder serial numbers of the anonymization. A change to the text or the fields of a notification updates these files: `PVE_SMART_ALERT_UPDATE_GOLDEN=1 make test` writes them, and the diff is reviewed with the change. License MIT.
 
 ## State files: `state/`
 
-State files that earlier builds wrote, so that a test reads them with the current code ([ADR 0007](../../docs/adr/0007-state-storage.md)). License AGPL-3.0-or-later.
+State files that earlier builds wrote, so that a test reads them with the current code ([ADR 0007](../../docs/adr/0007-state-storage.md)). License MIT.
 
 | File | Origin |
 | --- | --- |
@@ -86,13 +86,14 @@ The routing check of [ADR 0020](../../docs/adr/0020-routing-check.md) is tested 
 
 | Directory | Origin | Changes | License |
 | --- | --- | --- | --- |
-| `test-cluster-a` | Configuration A of [Research 06](../../docs/research/06-test-cluster-recordings.md): the test cluster of the maintainer, node `pve7`, recorded by hand on 2026-10-05 | Target names replaced | AGPL-3.0-or-later |
-| `test-cluster-b` | Configuration B of Research 06, recorded in the same session. The targets were recorded once in that session, so `targets.json` is the one of `test-cluster-a` | Target names replaced | AGPL-3.0-or-later |
-| `test-cluster-c` | Configuration C of Research 06: node `pve7`, recorded on 2026-10-05 by [`scripts/collect-node-data.sh`](../../scripts/collect-node-data.sh) | Target names replaced | AGPL-3.0-or-later |
-| `builtin-default` | Derived, not recorded: the built-in default configuration of Proxmox VE, `DEFAULT_CONFIG` in `proxmox-notify/src/context/pve.rs` (`master` on 2026-10-06, [Research 01](../../docs/research/01-notification-integration.md)), written in the form of the recorded answers. That an unchanged built-in entry has the origin `builtin` is assumed (Research 06) | Derived | AGPL-3.0-or-later |
+| `test-cluster-a` | Configuration A of [Research 06](../../docs/research/06-test-cluster-recordings.md): the test cluster of the maintainer, node `pve7`, recorded by hand on 2026-10-05 | Target names replaced | MIT |
+| `test-cluster-b` | Configuration B of Research 06, recorded in the same session. The targets were recorded once in that session, so `targets.json` is the one of `test-cluster-a` | Target names replaced | MIT |
+| `test-cluster-c` | Configuration C of Research 06: node `pve7`, recorded on 2026-10-05 by [`scripts/collect-node-data.sh`](../../scripts/collect-node-data.sh) | Target names replaced | MIT |
+| `builtin-default` | Derived, not recorded: the built-in default configuration of Proxmox VE, `DEFAULT_CONFIG` in `proxmox-notify/src/context/pve.rs` (`master` on 2026-10-06, [Research 01](../../docs/research/01-notification-integration.md)), written in the form of the recorded answers. That an unchanged built-in entry has the origin `builtin` is assumed (Research 06) | Derived | AGPL-3.0-or-later, like its source ([ADR 0044](../../docs/adr/0044-license-mit.md)) |
 
 The names of targets that the maintainer chose are replaced by `smtp-relay` and `smtp-provider`. The built-in names `default-matcher` and `mail-to-root` are kept.
 
 ## License texts: `licenses/`
 
 The license texts of the projects whose test data is taken above, copied unchanged from their repositories at the commits named in each `recording.json` ([ADR 0026](../../docs/adr/0026-recordings-of-scsi-drives-and-of-other-projects.md)).
+`builtin-default` is derived from the source code of `proxmox-notify`; its AGPL-3.0 text is kept as `licenses/proxmox-notify-AGPL-3.0.txt`, the text of the license that carried the project before [ADR 0044](../../docs/adr/0044-license-mit.md).

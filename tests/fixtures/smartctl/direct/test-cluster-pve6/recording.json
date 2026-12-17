@@ -1,6 +1,6 @@
 {
   "origin": "Test cluster of the maintainer, Research 06",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "node": "pve6",
   "collected": "20261005T201049Z",
   "collected_with": "scripts/collect-node-data.sh",

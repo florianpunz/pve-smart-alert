@@ -19,7 +19,7 @@ An accepted record is not rewritten. A changed decision gets a new record that s
 | [0012](0012-read-only-and-coexistence-with-smartd.md) | Read-only operation and coexistence with smartd | Accepted | Host and drive footprint, relation to smartd |
 | [0013](0013-packaging-and-installation.md) | Debian package with a one-command installation | Superseded by [0043](0043-apt-repository-on-github-pages.md) for the timing of the APT repository only; every other part governs as before | Packaging, installation, file layout |
 | [0014](0014-repository-structure.md) | Repository structure | Accepted | Directory layout and conventions |
-| [0015](0015-license.md) | License AGPL-3.0-or-later | Accepted | License |
+| [0015](0015-license.md) | License AGPL-3.0-or-later | Superseded by [0044](0044-license-mit.md) | License |
 | [0016](0016-test-strategy.md) | Test strategy: recorded fixtures and a fake smartctl | Accepted | How the tool is tested without the hardware |
 | [0017](0017-scope-of-version-1.md) | Scope of version 1 | Superseded by [0043](0043-apt-repository-on-github-pages.md) for the placement of the APT repository only; every other part governs as before | What is in version 1 and what is not |
 | [0018](0018-project-name.md) | Project name `pve-smart-alert` | Accepted | Name of repository, package, command and notification type |
@@ -47,6 +47,7 @@ An accepted record is not rewritten. A changed decision gets a new record that s
 | [0041](0041-normal-versions-for-test-builds.md) | Normal versions for test builds | Accepted | The version a build for a test host carries, and that the accepted build is the release |
 | [0042](0042-short-code-comments.md) | Short code comments | Accepted | The shape of a comment and a docstring, where longer reasoning lives, and how it is referenced |
 | [0043](0043-apt-repository-on-github-pages.md) | An APT repository on GitHub Pages | Accepted | Where the APT repository is hosted, how it is built and signed, and that it keeps the newest version only |
+| [0044](0044-license-mit.md) | License MIT | Accepted | License of the project from the first release after 0.5.1, and which fixtures keep another license |
 
 ## Confirmed by the maintainer
 
@@ -54,7 +55,7 @@ The records 0001 to 0017 were accepted without individual sign-off, as agreed. O
 
 | Record | Outcome |
 | --- | --- |
-| [0015](0015-license.md) | AGPL-3.0-or-later confirmed. Copyright holder: Florian Punz |
+| [0015](0015-license.md) | AGPL-3.0-or-later confirmed. Copyright holder: Florian Punz. Replaced by MIT on 2026-12-16 ([0044](0044-license-mit.md)) |
 | [0008](0008-notification-integration.md) | Accepted that the package installs its two template files into the template directory of `pve-manager` |
 | [0012](0012-read-only-and-coexistence-with-smartd.md) | smartd stays untouched. No command for quieting smartd in version 1; the documentation describes the manual steps |
 | [0018](0018-project-name.md), [0019](0019-repository-hosting.md) | Decided by the maintainer |
@@ -81,6 +82,7 @@ Where an accepted record has become outdated in a way that matters, without a ch
 | [0003](0003-implementation-language.md) | Perl has a second use outside the bridge: the failure reporter cleans the journal lines with it, and the package depends on `perl` |
 | [0031](0031-switching-tool-conditions-off.md) | The limit of 128 characters for a notification field is raised to 200 by [0036](0036-selecting-a-drive-by-the-value-the-tool-prints.md) |
 | [0023](0023-anonymization-of-recordings.md) | The archive that `dump-fixture` writes is readable by root only (0600); the record does not name the mode |
+| [0026](0026-recordings-of-scsi-drives-and-of-other-projects.md), [0014](0014-repository-structure.md) | Since [0044](0044-license-mit.md) the project is under MIT. The list of licenses that an import accepts is unchanged, but its reason is no longer "compatible with AGPL-3.0-or-later": imported data stays in separate files under its own license, used by the tests only. The `LICENSE` line of the layout tree in 0014 names the old license |
 
 ## Adding a record
 

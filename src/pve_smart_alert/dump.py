@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """`pve-smart-alert dump-fixture`: the drive data of this host, anonymized (FR-604).
 
 It runs the device scan, lsblk and smartctl for each selected drive and keeps
@@ -36,8 +36,8 @@ from pve_smart_alert.process import ProcessRunner, run_with_timeout
 from pve_smart_alert.recording import Recording, anonymize, serialize_bytes
 
 # The license under which a recording comes into the project, like every
-# contribution (CONTRIBUTING.md, ADR 0015).
-LICENSE: Final = "AGPL-3.0-or-later"
+# contribution (CONTRIBUTING.md, ADR 0044).
+LICENSE: Final = "MIT"
 ANONYMIZED_WITH: Final = "pve-smart-alert dump-fixture (ADR 0023)"
 
 _UNSAFE: Final = re.compile(r"[^a-z0-9_-]+")

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The primary transport: the Perl bridge into `PVE::Notify` (ADR 0008).
 
 The bridge is the only code of the tool that touches Proxmox VE internals. It

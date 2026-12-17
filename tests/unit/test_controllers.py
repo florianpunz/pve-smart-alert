@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the controllers whose drives smartctl cannot read (FR-109, ADR 0030).
 
 Every test reads a sysfs tree in its temporary directory, never the /sys of

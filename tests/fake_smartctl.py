@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """A fake smartctl that replays a recording (ADR 0016).
 
 It takes the arguments of smartctl and answers from a recording directory in

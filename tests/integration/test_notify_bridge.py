@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Contract test of the notify bridge against a stub of `PVE::Notify` (ADR 0016).
 
 The bridge is the one piece of the tool whose counterpart is Perl, so the test

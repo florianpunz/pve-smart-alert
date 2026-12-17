@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The models of the tool: notifications and drives (ADR 0004, ADR 0008).
 
 A notification is one message the tool hands to a transport, with the

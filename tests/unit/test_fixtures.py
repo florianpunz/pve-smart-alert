@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Every fixture is anonymized and has a recorded source (ADR 0016, ADR 0023).
 
 This is the guard that keeps real serial numbers and WWNs out of the
@@ -208,6 +208,17 @@ def imported_recordings() -> list[Path]:
 
 def test_there_are_imported_recordings_to_check() -> None:
     assert len(imported_recordings()) >= 10
+
+
+def test_the_proxmox_fixture_keeps_the_license_of_its_source() -> None:
+    # builtin-default is derived from proxmox-notify (ADR 0044); its AGPL text
+    # has to stay in the tree after the project moved to MIT.
+    license_file = FIXTURES / "licenses" / "proxmox-notify-AGPL-3.0.txt"
+    assert license_file.is_file()
+    assert "GNU AFFERO GENERAL PUBLIC LICENSE" in license_file.read_text(encoding="utf-8")
+    notices = (REPOSITORY / "THIRD-PARTY-NOTICES.md").read_text(encoding="utf-8")
+    assert "proxmox-notify-AGPL-3.0.txt" in notices
+    assert (FIXTURES / "pvesh" / "builtin-default" / "matchers.json").is_file()
 
 
 @pytest.mark.parametrize(

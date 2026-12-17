@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Running an external program with a timeout.
 
 Programs are started with an argument list, never through a shell, and in

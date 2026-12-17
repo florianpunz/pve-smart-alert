@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the check catalog and the evaluation of one snapshot (ADR 0010).
 
 The snapshots are built by hand, so that every check can be shown on its

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the self-diagnosis (FR-603).
 
 Every path is a parameter, so the checks run against a temporary directory

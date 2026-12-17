@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The probe for the drives behind an HPE Smart Array controller (FR-103, ADR 0032).
 
 smartctl reaches such a drive as `cciss,N` on the SCSI generic node of the

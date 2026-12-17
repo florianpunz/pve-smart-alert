@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Check that the version of the program is the version of the package.
 
 Both name the same `X.Y.Z`, from `src/pve_smart_alert/__init__.py` and the

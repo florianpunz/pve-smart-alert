@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the parsers (ADR 0004, ADR 0016).
 
 Every recorded drive output of the test cluster is parsed, and the snapshot

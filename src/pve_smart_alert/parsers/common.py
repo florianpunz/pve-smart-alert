@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """What every protocol writes alike into the JSON of smartctl.
 
 The helpers return `None` for a key that is missing or has the wrong type:

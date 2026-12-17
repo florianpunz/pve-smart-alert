@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The paths the tool uses on an installed host.
 
 The table of installed files is in ARCHITECTURE.md section 12. These

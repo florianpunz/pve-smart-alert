@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Every file the package installs and where it goes (ADR 0013, ARCHITECTURE.md
 # section 12). The units are installed here; dh_installsystemd writes the
 # maintainer script snippets for the timer only (debian/rules).

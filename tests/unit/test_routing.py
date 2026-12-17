@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the routing check (ADR 0020).
 
 The recorded configurations come from the test cluster (Research 06); the

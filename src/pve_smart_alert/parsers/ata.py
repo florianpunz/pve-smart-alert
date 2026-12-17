@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The parser for ATA drives: SATA hard disks and SSDs (ADR 0004, docs/check-catalog.md).
 
 The attribute table becomes `ata.attr.ID.raw` and `ata.attr.ID.value`, the

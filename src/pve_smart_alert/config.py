@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Loading and validation of the configuration file (ADR 0011).
 
 The file is `/etc/pve-smart-alert/config.toml`; its keys and failure behavior

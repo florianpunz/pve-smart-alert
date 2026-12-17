@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the wear value and its source (ADR 0021, FR-312).
 
 The recorded drives of the test cluster give the values of Research 06; the

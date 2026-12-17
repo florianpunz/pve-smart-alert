@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the anonymization of recordings (ADR 0023).
 
 The identifiers in these tests are made up in the form of real ones; none of
@@ -161,9 +161,7 @@ def test_two_drives_read_through_one_device_keep_each_output() -> None:
     recording.calls["link-8"] = (link, "megaraid,8")
     recording.calls["link-14"] = (link, "megaraid,14")
 
-    files = anonymize(
-        recording, origin="Test", license_id="AGPL-3.0-or-later", anonymized_with="test"
-    )
+    files = anonymize(recording, origin="Test", license_id="MIT", anonymized_with="test")
 
     metadata = files["recording.json"]
     assert isinstance(metadata, dict)
@@ -232,9 +230,7 @@ def test_a_drive_named_scan_does_not_overwrite_the_scan() -> None:
     recording.drives["scan"] = drive
     recording.calls["scan"] = ("/dev/sda", "sat")
 
-    files = anonymize(
-        recording, origin="Test", license_id="AGPL-3.0-or-later", anonymized_with="test"
-    )
+    files = anonymize(recording, origin="Test", license_id="MIT", anonymized_with="test")
 
     scan = files["scan.json"]
     assert isinstance(scan, dict)
@@ -257,9 +253,7 @@ def test_the_file_name_keeps_the_stem_of_the_recording() -> None:
     recording.drives["bus6-megaraid14"] = drive
     recording.calls["bus6-megaraid14"] = ("/dev/bus/6", "sat")
 
-    files = anonymize(
-        recording, origin="Test", license_id="AGPL-3.0-or-later", anonymized_with="test"
-    )
+    files = anonymize(recording, origin="Test", license_id="MIT", anonymized_with="test")
 
     assert "bus6-megaraid14.json" in files
 
@@ -275,9 +269,7 @@ def test_a_recording_with_a_lone_surrogate_is_written() -> None:
     )
     recording.drives["sda"] = drive
 
-    files = anonymize(
-        recording, origin="Test", license_id="AGPL-3.0-or-later", anonymized_with="test"
-    )
+    files = anonymize(recording, origin="Test", license_id="MIT", anonymized_with="test")
     document = files["sda.json"]
 
     assert json.loads(serialize_bytes(document).decode("utf-8"))["model_name"] == (
@@ -317,9 +309,7 @@ def test_the_free_text_of_the_metadata_is_anonymized() -> None:
     )
     recording.drives["sda"] = copy.deepcopy(SATA)
 
-    files = anonymize(
-        recording, origin="Test", license_id="AGPL-3.0-or-later", anonymized_with="test"
-    )
+    files = anonymize(recording, origin="Test", license_id="MIT", anonymized_with="test")
 
     text = json.dumps(files["recording.json"])
     assert "S2R5NX0H123456A" not in text

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The transport interface.
 
 A transport hands one notification to the outside world: through the Perl

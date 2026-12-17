@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The state store: what the tool remembers between two runs (ADR 0007).
 
 The state is one JSON file, readable by root only, with the shape of

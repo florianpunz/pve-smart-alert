@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Test of the failure reporter, the script of pve-smart-alert-failure.service.
 
 The script runs with a stand-in for the mail command and for journalctl and

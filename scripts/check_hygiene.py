@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Repository checks that no other tool covers.
 
 Enforces no AI attribution (CLAUDE.md, hard rule 4) and the SPDX identifier of
-every source file (ADR 0015, NFR-20); `SOURCE_SUFFIXES` and `SOURCE_NAMES`
+every source file (ADR 0044, NFR-20); `SOURCE_SUFFIXES` and `SOURCE_NAMES`
 decide which files count. Usage: `scripts/check_hygiene.py [--root PATH]
 [--verbose]`; exit status 0 is clean, 1 is a broken rule.
 """
@@ -68,14 +68,14 @@ ATTRIBUTION_EXEMPT: Final = frozenset(
     }
 )
 
-# Every source file carries this identifier (ADR 0015). A file under another
+# Every source file carries this identifier (ADR 0044). A file under another
 # license needs an entry in LICENSE_EXCEPTIONS, next to the notice of the
-# project it came from (ADR 0015, THIRD-PARTY-NOTICES.md).
-EXPECTED_LICENSE: Final = "AGPL-3.0-or-later"
+# project it came from (ADR 0044, THIRD-PARTY-NOTICES.md).
+EXPECTED_LICENSE: Final = "MIT"
 
 # Files that carry a different license identifier on purpose, for example
 # third-party code. Each entry needs the notice of its origin in
-# THIRD-PARTY-NOTICES.md (ADR 0015). Empty on purpose.
+# THIRD-PARTY-NOTICES.md (ADR 0044). Empty on purpose.
 LICENSE_EXCEPTIONS: Final[dict[str, str]] = {}
 
 SOURCE_SUFFIXES: Final = frozenset(
@@ -109,7 +109,7 @@ SOURCE_NAMES: Final = frozenset(
 
 # The Handlebars templates (`.hbs`) and the Debian package metadata are left
 # out of NFR-20: the templates are two expressions, the metadata is read by the
-# packaging tools, and both are licensed in debian/copyright (ADR 0015).
+# packaging tools, and both are licensed in debian/copyright (ADR 0044).
 
 # A shebang, a coding line and an interpreter hint fit in front of it.
 SPDX_SEARCH_LINES: Final = 5

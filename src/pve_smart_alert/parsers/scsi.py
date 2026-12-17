@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """The parser for SCSI drives: SAS and parallel SCSI (ADR 0004).
 
 The keys are those of smartmontools 7.3 and later, with the names of 7.0 to

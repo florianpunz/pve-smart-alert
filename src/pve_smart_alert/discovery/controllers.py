@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """SCSI hosts whose drives smartctl cannot read (FR-109, ADR 0030).
 
 The hosts are the `hostN` directories of `/sys/class/scsi_host`, each with

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Tests for the guard of the test frame (tests/guard.py, ADR 0016).
 
 A test that would start the smartctl, lsblk, pvesh or notify bridge of the

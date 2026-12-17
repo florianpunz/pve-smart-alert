@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Hostile strings in drive data (ARCHITECTURE.md section 14, ROADMAP.md M7).
 
 A drive, its firmware or a controller writes the strings that smartctl and

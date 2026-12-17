@@ -247,7 +247,8 @@ human or AI: [CONTRIBUTING.md](CONTRIBUTING.md) and [CLAUDE.md](CLAUDE.md).
 
 ## License
 
-[AGPL-3.0-or-later](LICENSE), © 2026 Florian Punz ([ADR 0015](docs/adr/0015-license.md)).
+[MIT](LICENSE), © 2026 Florian Punz ([ADR 0044](docs/adr/0044-license-mit.md)).
+Versions 0.5.1 and earlier were released under AGPL-3.0-or-later.
 Some test fixtures come from other projects and keep their licenses:
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 

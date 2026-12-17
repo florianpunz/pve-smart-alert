@@ -1,5 +1,5 @@
 #!/usr/bin/make -f
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Nothing is configured, built or compiled: debian/pve-smart-alert.install
 # places every file, and the Python package is installed as source (ADR 0013).
 
