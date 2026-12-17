@@ -29,14 +29,14 @@ Answered in milestone M2 with recordings from the test cluster ([Research 06](do
 
 ## Thresholds
 
-Answered or narrowed in milestone M3, some only with feedback from users. Both forms of attribute 188 are answered: the `N (a/b/c)` form in M3 and the raw16 form in [ADR 0045](docs/adr/0045-decoding-attribute-188-raw16.md), described in [docs/check-catalog.md](docs/check-catalog.md).
+Answered or narrowed in milestone M3, some only with feedback from users. The review for 1.0.0 on 2026-12-17 kept every default ([docs/check-catalog.md](docs/check-catalog.md)); Q-T2 to Q-T5 stay open for fleet feedback after 1.0. Both forms of attribute 188 are answered: the `N (a/b/c)` form in M3 and the raw16 form in [ADR 0045](docs/adr/0045-decoding-attribute-188-raw16.md), described in [docs/check-catalog.md](docs/check-catalog.md).
 
 | ID | Question | Why it matters | Assumed until answered |
 | --- | --- | --- | --- |
-| Q-T2 | Are the defect counter thresholds derived from hard disk data appropriate for SATA SSDs? | No public data was found for SSDs | Same thresholds for both |
-| Q-T3 | What are sensible thresholds for grown defects on SAS drives? | No public failure-rate data was found | Notice at 1, warning at 100, every increase reported. Checked only against recordings ([Research 08](docs/research/08-public-recordings.md)): the healthy SAS drives have 0, one SAS drive with 56 gets a notice, a parallel SCSI drive with 260 a warning. To be reviewed in M7 |
-| Q-T4 | Are the temperature limits per class right, and should limits reported by the drive itself take precedence where available? | Temperature is the most likely source of noise | Fixed limits per class, confirmation in two runs |
-| Q-T5 | Are the defaults of `scsi.uncorrected_errors` (warning at 1) and `scsi.pending_defects` (warning at 1) right? | No public failure-rate data was found, and every recording seen has 0 pending defects or no page for them | Warning at the first one, every increase reported, no critical. Checked only against recordings: the healthy SAS drives have 0 uncorrected errors, the parallel SCSI drive with 260 grown defects has 536. To be reviewed in M7 |
+| Q-T2 | **After 1.0:** are the defect counter thresholds derived from hard disk data appropriate for SATA SSDs? | No public data was found for SSDs | Kept for 1.0 (review of 2026-12-17, [check-catalog](docs/check-catalog.md)): same thresholds for both; the cluster's SATA SSDs stayed below them for over five weeks |
+| Q-T3 | **After 1.0:** what are sensible thresholds for grown defects on SAS drives? | No public failure-rate data was found | Kept for 1.0 (review of 2026-12-17, [check-catalog](docs/check-catalog.md)): notice at 1, warning at 100, every increase reported. Checked only against recordings ([Research 08](docs/research/08-public-recordings.md)): the healthy SAS drives have 0, one SAS drive with 56 gets a notice, a parallel SCSI drive with 260 a warning |
+| Q-T4 | **After 1.0:** are the temperature limits per class right, and should limits reported by the drive itself take precedence where available? | Temperature is the most likely source of noise | Kept for 1.0 (review of 2026-12-17, [check-catalog](docs/check-catalog.md)): fixed limits per class, confirmation in two runs; no false alert on the cluster since 2026-11-01 |
+| Q-T5 | **After 1.0:** are the defaults of `scsi.uncorrected_errors` (warning at 1) and `scsi.pending_defects` (warning at 1) right? | No public failure-rate data was found, and every recording seen has 0 pending defects or no page for them | Kept for 1.0 (review of 2026-12-17, [check-catalog](docs/check-catalog.md)): warning at the first one, every increase reported, no critical; every healthy recording has 0, the parallel SCSI drive has 536 uncorrected errors |
 
 ## Packaging and operation
 
