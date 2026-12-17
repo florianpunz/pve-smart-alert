@@ -268,7 +268,7 @@ def _get(path: str, *, pvesh_path: Path, runner: ProcessRunner, timeout: float) 
     if result.timed_out:
         raise RoutingError(f"pvesh get {path} did not answer within {timeout:g} seconds")
     if result.returncode != 0:
-        detail = result.lines[-1] if result.lines else ""
+        detail = result.stderr_lines[-1] if result.stderr_lines else ""
         suffix = f": {detail}" if detail else ""
         raise RoutingError(f"pvesh get {path} ended with exit status {result.returncode}{suffix}")
     return result.stdout

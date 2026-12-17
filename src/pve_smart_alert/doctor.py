@@ -376,7 +376,7 @@ def check_timer(path: Path, *, runner: ProcessRunner = run_with_timeout) -> Chec
         )
     if not result.ok:
         # Typically a container or a chroot without a running systemd.
-        reason = result.lines[-1] if result.lines else "no answer"
+        reason = result.stderr_lines[-1] if result.stderr_lines else "no answer"
         return CheckResult("timer", Status.SKIP, f"systemd cannot be asked: {reason}")
 
     shown = _properties(result.stdout)

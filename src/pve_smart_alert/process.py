@@ -39,7 +39,7 @@ class ProcessResult:
         return self.returncode == 0 and not self.timed_out
 
     @property
-    def lines(self) -> tuple[str, ...]:
+    def stderr_lines(self) -> tuple[str, ...]:
         """The standard error of the program, line by line; the standard output is not included."""
         return tuple(line for line in self.stderr.splitlines() if line.strip())
 

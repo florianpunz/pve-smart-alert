@@ -28,8 +28,8 @@ from pve_smart_alert.model import (
 __all__ = [
     "ALL_CLASSES",
     "ASSUMED_SPARE_THRESHOLD",
-    "ATA_CLASSES",
     "CATALOG",
+    "NON_NVME_CLASSES",
     "Check",
     "EffectiveCheck",
     "Thresholds",
@@ -41,9 +41,8 @@ __all__ = [
 
 # Every drive class (docs/check-catalog.md).
 ALL_CLASSES: Final = frozenset(DriveClass)
-# The classes `hdd` and `ssd`, which cover SATA, SAS and parallel SCSI drives;
-# the name is narrower than that.
-ATA_CLASSES: Final = frozenset({DriveClass.HDD, DriveClass.SSD})
+# The classes `hdd` and `ssd`, which cover SATA, SAS and parallel SCSI drives.
+NON_NVME_CLASSES: Final = frozenset({DriveClass.HDD, DriveClass.SSD})
 
 # The NVMe Critical Warning byte, bit by bit (docs/check-catalog.md).
 _SPARE_BELOW: Final = 0
@@ -168,7 +167,7 @@ CATALOG: Final[Mapping[str, Check]] = {
         # checked instead (docs/check-catalog.md).
         Check(
             "health.failed",
-            ATA_CLASSES,
+            NON_NVME_CLASSES,
             CheckKind.CONDITION,
             "the health verdict of the drive",
             severity=Severity.CRITICAL,
@@ -205,7 +204,7 @@ CATALOG: Final[Mapping[str, Check]] = {
         ),
         Check(
             "smart.disabled",
-            ATA_CLASSES,
+            NON_NVME_CLASSES,
             CheckKind.CONDITION,
             "SMART available but switched off",
             severity=Severity.NOTICE,
@@ -232,7 +231,7 @@ CATALOG: Final[Mapping[str, Check]] = {
         # falls with wear, while the raw value is the total that is counted.
         Check(
             "ata.attribute_failing",
-            ATA_CLASSES,
+            NON_NVME_CLASSES,
             CheckKind.CONDITION,
             "an ATA attribute at or below its vendor threshold, except temperature attributes",
             # Without a fixed severity: the evaluator decides by the kind of
@@ -242,7 +241,7 @@ CATALOG: Final[Mapping[str, Check]] = {
         ),
         Check(
             "ata.reallocated_sectors",
-            ATA_CLASSES,
+            NON_NVME_CLASSES,
             CheckKind.CONDITION,
             "attribute 5, raw",
             thresholds=Thresholds(notice=1, warning=5, critical=70),
@@ -253,7 +252,7 @@ CATALOG: Final[Mapping[str, Check]] = {
         ),
         Check(
             "ata.reported_uncorrectable",
-            ATA_CLASSES,
+            NON_NVME_CLASSES,
             CheckKind.CONDITION,
             "attribute 187, raw",
             thresholds=Thresholds(warning=1, critical=20),
@@ -264,7 +263,7 @@ CATALOG: Final[Mapping[str, Check]] = {
         ),
         Check(
             "ata.command_timeouts",
-            ATA_CLASSES,
+            NON_NVME_CLASSES,
             CheckKind.CONDITION,
             "attribute 188, raw, decoded",
             thresholds=Thresholds(warning=100),
@@ -276,7 +275,7 @@ CATALOG: Final[Mapping[str, Check]] = {
         ),
         Check(
             "ata.pending_sectors",
-            ATA_CLASSES,
+            NON_NVME_CLASSES,
             CheckKind.CONDITION,
             "attribute 197, raw",
             thresholds=Thresholds(warning=1, critical=16),
@@ -287,7 +286,7 @@ CATALOG: Final[Mapping[str, Check]] = {
         ),
         Check(
             "ata.offline_uncorrectable",
-            ATA_CLASSES,
+            NON_NVME_CLASSES,
             CheckKind.CONDITION,
             "attribute 198, raw",
             thresholds=Thresholds(warning=1, critical=10),
@@ -309,7 +308,7 @@ CATALOG: Final[Mapping[str, Check]] = {
         ),
         Check(
             "ata.end_to_end_errors",
-            ATA_CLASSES,
+            NON_NVME_CLASSES,
             CheckKind.CONDITION,
             "attribute 184, raw",
             thresholds=Thresholds(warning=1),
@@ -320,7 +319,7 @@ CATALOG: Final[Mapping[str, Check]] = {
         ),
         Check(
             "ata.crc_errors",
-            ATA_CLASSES,
+            NON_NVME_CLASSES,
             CheckKind.EVENT,
             "attribute 199, raw, against the baseline",
             severity=Severity.NOTICE,
@@ -328,7 +327,7 @@ CATALOG: Final[Mapping[str, Check]] = {
         ),
         Check(
             "ata.error_log",
-            ATA_CLASSES,
+            NON_NVME_CLASSES,
             CheckKind.EVENT,
             "the number of entries in the ATA error log, against the baseline",
             severity=Severity.NOTICE,
@@ -409,7 +408,7 @@ CATALOG: Final[Mapping[str, Check]] = {
         # pages)"), read by `parsers/scsi.py`.
         Check(
             "scsi.grown_defects",
-            ATA_CLASSES,
+            NON_NVME_CLASSES,
             CheckKind.CONDITION,
             "the elements of the grown defect list",
             thresholds=Thresholds(notice=1, warning=100),
@@ -420,7 +419,7 @@ CATALOG: Final[Mapping[str, Check]] = {
         ),
         Check(
             "scsi.uncorrected_errors",
-            ATA_CLASSES,
+            NON_NVME_CLASSES,
             CheckKind.CONDITION,
             "the sum of uncorrected read, write and verify errors",
             thresholds=Thresholds(warning=1),
@@ -431,7 +430,7 @@ CATALOG: Final[Mapping[str, Check]] = {
         ),
         Check(
             "scsi.pending_defects",
-            ATA_CLASSES,
+            NON_NVME_CLASSES,
             CheckKind.CONDITION,
             "the pending defects",
             thresholds=Thresholds(warning=1),
@@ -694,6 +693,14 @@ def _bit(snapshot: Snapshot, bit: int) -> bool:
     return warning is not None and bool(warning & (1 << bit))
 
 
+def _default_spare_margin() -> int:
+    """Return the default warning margin of `nvme.spare` from CATALOG."""
+    thresholds = CATALOG["nvme.spare"].thresholds
+    if thresholds is None or thresholds.warning is None:
+        raise AssertionError("nvme.spare has no default warning threshold")
+    return thresholds.warning
+
+
 def _spare(snapshot: Snapshot, item: EffectiveCheck) -> Finding | None:
     spare = snapshot.metrics.get("nvme.available_spare")
     if spare is None:
@@ -713,8 +720,7 @@ def _spare(snapshot: Snapshot, item: EffectiveCheck) -> Finding | None:
     # configured 0, not the default (FR-402).
     margin = item.thresholds.warning if item.thresholds is not None else None
     if margin is None:
-        # Keep in sync with the default warning threshold of `nvme.spare` in CATALOG.
-        margin = 15
+        margin = _default_spare_margin()
     if spare <= limit + margin:
         return _finding(
             item,

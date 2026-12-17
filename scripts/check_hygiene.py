@@ -115,6 +115,32 @@ SOURCE_NAMES: Final = frozenset(
 SPDX_SEARCH_LINES: Final = 5
 SPDX_PATTERN: Final = re.compile(r"SPDX-License-Identifier:\s*(\S+)")
 
+# Living documents whose references have to stay current (CLAUDE.md, ADR 0042).
+# Accepted ADRs, research notes and dated history are not checked.
+LIVING_DOCUMENTS: Final = frozenset(
+    {
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "CLAUDE.md",
+        "CONTRIBUTING.md",
+        "OPEN-QUESTIONS.md",
+        "PROJECT.md",
+        "README.md",
+        "REQUIREMENTS.md",
+        "ROADMAP.md",
+        "SECURITY.md",
+        "docs/adr/README.md",
+        "docs/check-catalog.md",
+        "docs/hardware-support.md",
+        "docs/research/README.md",
+        "docs/troubleshooting.md",
+        "man/pve-smart-alert.8",
+        "tests/fixtures/SOURCES.md",
+    }
+)
+QUESTION_ID: Final = re.compile(r"\bQ-[A-Z]+[0-9]+\b")
+MARKDOWN_LINK: Final = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+
 
 @dataclass(frozen=True)
 class Finding:
@@ -226,8 +252,55 @@ def check_license_identifier(relative: str, path: Path, lines: Sequence[str]) ->
     ]
 
 
+def is_current_reference_file(relative: str, path: Path) -> bool:
+    """Return whether the file's references to questions and links must resolve."""
+    return relative in LIVING_DOCUMENTS or is_source_file(path)
+
+
+def check_question_ids(relative: str, lines: Sequence[str], known: frozenset[str]) -> list[Finding]:
+    """Return the question identifiers that are not in OPEN-QUESTIONS.md."""
+    findings = []
+    for line_number, line in enumerate(lines, start=1):
+        for identifier in QUESTION_ID.findall(line):
+            if identifier not in known:
+                findings.append(
+                    Finding(
+                        relative,
+                        line_number,
+                        f"question identifier {identifier} is not in OPEN-QUESTIONS.md",
+                    )
+                )
+    return findings
+
+
+def check_relative_links(relative: str, path: Path, lines: Sequence[str]) -> list[Finding]:
+    """Return the relative Markdown links that do not resolve."""
+    if path.suffix not in {".md", ".8"}:
+        return []
+    findings = []
+    for line_number, line in enumerate(lines, start=1):
+        for match in MARKDOWN_LINK.finditer(line):
+            target = match.group(1)
+            if target.startswith("#") or re.match(r"^[a-z][a-z0-9+.-]*:", target):
+                continue
+            target_path = (path.parent / target.split("#", 1)[0]).resolve()
+            if not target_path.exists():
+                findings.append(
+                    Finding(
+                        relative,
+                        line_number,
+                        f"relative link does not resolve: {match.group(1)}",
+                    )
+                )
+    return findings
+
+
 def check_root(root: Path) -> list[Finding]:
     """Return every rule violation below ``root``."""
+    questions_file = root / "OPEN-QUESTIONS.md"
+    question_lines = read_lines(questions_file) or []
+    known_questions = frozenset(QUESTION_ID.findall("\n".join(question_lines)))
+
     findings: list[Finding] = []
     for path in list_repository_files(root):
         lines = read_lines(path)
@@ -236,6 +309,9 @@ def check_root(root: Path) -> list[Finding]:
         relative = path.relative_to(root).as_posix()
         findings.extend(check_attribution(relative, lines))
         findings.extend(check_license_identifier(relative, path, lines))
+        if is_current_reference_file(relative, path):
+            findings.extend(check_question_ids(relative, lines, known_questions))
+            findings.extend(check_relative_links(relative, path, lines))
     return findings
 
 
