@@ -40,7 +40,7 @@ pve-smart-alert = "pve_smart_alert.cli:main"
 # taken deliberately, not by accident.
 dev = [
   "build>=1.2",
-  "mypy~=2.4.0",
+  "mypy>=2.4,<2.6",
   "pytest>=8.0",
   "ruff~=0.17.0",
 ]
